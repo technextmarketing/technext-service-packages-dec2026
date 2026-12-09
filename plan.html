@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechNext Service Packages</title>
+<meta name="claude:search" content="Internal draft of TechNext service packages priced in Philippine pesos, laid out like a freelance marketplace gig: a small click-and-buy starter offer, three-tier set-up packages, monthly plans and add-on extras. Includes a short analysis of current services, copy rules and open owner decisions. Looks like a clean white tech site with blue accents and tabbed package cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: internal offer draft for the owner, read in a few minutes
+   IDEA a marketplace gig page (package tabs, price, delivery, what's included, extras) dressed in technext.asia's look
+   PICTURE the click-and-buy starter as a real checkout card in the first screen; tabbed package cards below
+   COLOUR white + alt #FAF9FB bands, ink #1F1F3D, brand blue #3167CA, amber notice, green ticks
+   TYPE Plus Jakarta Sans headings + Inter body (site fonts)
+   LAYOUT laptop: title + summary left, checkout card right; phone: title, card, summary */
+:root{color-scheme:light;--bg:#fff;--alt:#FAF9FB;--tint:#EAF0FB;--t1:#DDE7F8;--ink:#1F1F3D;--body:#4C4C63;--mut:#76768E;--line:#E7E4E9;--blue:#3167CA;--b7:#1E4691;--ok:#137A4A;--red:#D93A30;--amb:#8A5700;--amb0:#FDF6E9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:var(--ink);letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:.6em 0;max-width:68ch}
+.hl{color:var(--blue)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--alt);border-block:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--ink)}.logo b{color:var(--blue)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;color:var(--body);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:var(--tint);color:var(--b7)}
+.note{background:var(--amb0);border:1px solid #F1DDB4;color:var(--amb);border-radius:10px;padding:10px 14px;font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:22px}
+.lead{font-size:18px;color:var(--body)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:12px;margin-top:22px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.kpi b{display:block;font:800 clamp(20px,1.9vw,25px) "Plus Jakarta Sans",sans-serif;color:var(--ink);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+.buy{box-shadow:0 18px 40px -18px rgba(49,103,202,.45);overflow:hidden}
+.buy .top{background:linear-gradient(135deg,#3167CA,#1E4691);color:#fff;padding:18px 20px}
+.buy .top small{opacity:.85;font-size:13px}
+.buy .top h3{color:#fff;font-size:22px;margin-top:4px}
+.buy .body{padding:18px 20px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font:800 40px "Plus Jakarta Sans",sans-serif;color:var(--ink);white-space:nowrap}
+.price span{font-size:14px;color:var(--mut)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink);margin:10px 0 4px}
+.meta span{white-space:nowrap}
+ul.ck{list-style:none;padding:0;margin:12px 0}
+ul.ck li{position:relative;padding:4px 0 4px 26px;font-size:15px}
+ul.ck li::before{content:"";position:absolute;left:2px;top:10px;width:12px;height:7px;border:2.5px solid var(--ok);border-top:0;border-right:0;transform:rotate(-45deg)}
+ul.no li::before{border:0;width:10px;height:2.5px;background:var(--mut);transform:none;top:15px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--b7)}.btn:focus-visible,.tabs button:focus-visible{outline:3px solid var(--t1);outline-offset:2px}
+.fine{font-size:13px;color:var(--mut);margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
+.cols .card{padding:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font:700 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--alt)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.tw{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
+.pk{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tabs button{min-height:48px;border:0;background:var(--alt);font:600 15px Inter,sans-serif;color:var(--body);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{background:#fff;color:var(--b7);border-bottom-color:var(--blue)}
+.pane{padding:18px 20px}
+.pane .name{font:700 17px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.pane p{font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--b7);background:var(--tint);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.tag.src{color:var(--ok);background:#E6F4EC}
+.cta{background:linear-gradient(135deg,#3167CA,#1E4691);color:#fff;border-radius:20px;padding:clamp(22px,3vw,36px)}
+.cta h2{color:#fff}.cta p{color:#E4ECFB}
+ol.d{padding-left:0;list-style:none;margin:16px 0 0;display:grid;gap:10px}
+ol.d li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px}
+ol.d b{color:#fff}
+footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:900px){.hero,.pk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 6px 3px 8.5em;text-align:left}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;font-weight:600;color:var(--ink)}.stack td:empty{display:none}nav.scroll{margin-left:0;width:100%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="in">
+  <span class="logo">Tech<b>Next</b></span>
+  <a href="index.html" style="font-size:14px;font-weight:600;color:#3167CA;text-decoration:none">See the shop mock →</a>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#starter">Starter offer</a><a href="#analysis">Analysis</a><a href="#setup">Set-up packages</a><a href="#monthly">Monthly plans</a><a href="#extras">Extras</a><a href="#rules">Copy rules</a><a href="#decisions">Decisions</a>
+  </nav>
+</div></header>
+
+<section class="band" id="starter"><div class="in">
+  <div class="note">Internal draft, 9 Dec 2026. Prices are proposals for the owner to set. Nothing is live: no page, ad, shop item or Fiverr gig has been made.</div>
+  <div class="hero">
+    <div>
+      <h1>Start with a <span class="hl">₱4,990 BIR Report Test Drive</span>, then three clear packages.</h1>
+      <p class="lead">Today every TechNext buyer has to book a call and wait for a quote before paying anything. A small paid first step lets a business or its accountant see their own 2307, SLSP and SAWT come out of Odoo, and gives Sales a warm, pre-qualified lead.</p>
+      <p>The ladder: <b>Test Drive</b> (click and buy) → <b>BIR CAS Set-Up</b> (Basic, Standard, Premium) or the <b>monthly BIR Compliance Care</b> plan → <b>extras</b> such as EIS options, bank and bill automation, extra branches.</p>
+      <div class="kpis">
+        <div class="kpi"><b>₱4,990</b><span>Starter, 100% credited to a set-up</span></div>
+        <div class="kpi"><b>₱65k–₱220k</b><span>One-time set-up packages</span></div>
+        <div class="kpi"><b>₱18,000</b><span>Monthly plan agreed 1 Dec</span></div>
+        <div class="kpi"><b>22 days</b><span>To the 31 Dec EIS deadline</span></div>
+      </div>
+    </div>
+    <article class="card buy" aria-label="Starter offer checkout card">
+      <div class="top"><small>Click-and-buy starter · BIR CAS</small><h3>BIR Report Test Drive</h3></div>
+      <div class="body">
+        <div class="price"><b>₱4,990</b><span>one-time · VAT treatment to confirm</span></div>
+        <div class="meta"><span>3 working days</span><span>1 company, 1 month of data</span><span>30-min walkthrough</span></div>
+        <p style="font-size:15px">Send one month of sales and purchases in our Excel template. We load it into a sample Odoo set up for BIR and send back your reports.</p>
+        <ul class="ck">
+          <li>2307 certificates for that month</li>
+          <li>SLSP (sales and purchases), SAWT and QAP files</li>
+          <li>Sample Books of Accounts export (journal and ledger)</li>
+          <li>One-page gap list: what your data still needs for a CAS set-up</li>
+          <li>30-min walkthrough with a BIR Compliance Expert</li>
+          <li>Full ₱4,990 credited if you book a set-up within 30 days</li>
+        </ul>
+        <button class="btn" type="button" id="buyBtn">Buy the Test Drive →</button>
+        <p class="fine" id="buyMsg">Up to 150 invoices and 150 bills. Sample outputs for you and your accountant to review; we do not file or register anything. Sample database deleted after 14 days.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band alt" id="analysis"><div class="in">
+  <h2>What TechNext sells today, and <span class="hl">where a package fits</span></h2>
+  <p>technext.asia lists four services. All of them end at the same door: a free 30-minute adviser call, then a written quotation.</p>
+  <div class="tw scroll"><table class="stack">
+    <thead><tr><th>Service</th><th>What it is now</th><th>Package it?</th><th>How</th></tr></thead>
+    <tbody id="svcRows"></tbody>
+  </table></div>
+  <div class="cols">
+    <div class="card"><h3>Why packages now</h3><ul class="ck">
+      <li>Buyers in PH tax groups and Reddit report price shock at implementation quotes (market research, 3 Dec). A visible starting price takes the fear out before the call.</li>
+      <li>SG buyers' top worry is vendor mark-ups and upselling (SG research, 9 Dec). Clear scope per package answers it.</li>
+      <li>The 1 Dec S&amp;M meeting already moved from one-time ₱200k–₱250k projects to a ₱18k monthly plan. Packages put that on one page.</li>
+    </ul></div>
+    <div class="card"><h3>What a starter must be</h3><ul class="ck">
+      <li>Under ₱5,000, so an owner or bookkeeper can buy without a board approval</li>
+      <li>Set inputs (one month, one company, set row limits), so delivery time stays the same every time</li>
+      <li>Shows the main promise of the site: "BIR reports, straight from your own books"</li>
+      <li>Leads into a set-up: credit back, gap list ends with the matching package</li>
+    </ul></div>
+    <div class="card"><h3>Starters considered</h3><ul class="ck no">
+      <li><b>Paid 60-min expert session, ₱2,500</b>: clashes with the free adviser call</li>
+      <li><b>EIS options assessment, ₱9,990</b>: good, but kept as an extra; EIS connection itself stays quoted</li>
+      <li><b>Data clean-up sprint</b>: scope changes with each client's data, hard to deliver on a set price</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="setup"><div class="in">
+  <h2>BIR CAS Set-Up: <span class="hl">Basic, Standard, Premium</span></h2>
+  <p>One-time set-up on Odoo, plugged into what the client already uses. Odoo's own subscription is billed by Odoo and is not included in any price here.</p>
+  <div class="pk">
+    <div class="card" id="pkSetup"></div>
+    <div class="tw scroll" style="margin-top:0"><table><thead id="cmpSetupH"></thead><tbody id="cmpSetup"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="monthly"><div class="in">
+  <h2>BIR Compliance Care: <span class="hl">monthly, no big upfront</span></h2>
+  <p>The plan agreed at the 1 Dec S&amp;M meeting: set-up inside the plan, billed monthly in advance, no minimum term. Essentials comes from that meeting (system for 2 users about ₱2k + service ₱16k). Growth and Multi-branch are my proposals.</p>
+  <div class="pk">
+    <div class="card" id="pkCare"></div>
+    <div class="tw scroll" style="margin-top:0"><table><thead id="cmpCareH"></thead><tbody id="cmpCare"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" id="extras"><div class="in">
+  <h2>Extras: <span class="hl">add to any package</span></h2>
+  <p>Like gig extras: each has a set scope and price. Anything outside it gets a written quotation.</p>
+  <div class="tw scroll"><table class="stack">
+    <thead><tr><th>Extra</th><th>What's included</th><th class="n">Price</th></tr></thead>
+    <tbody id="xRows"></tbody>
+  </table></div>
+  <p class="fine">Parked on purpose: website and brand design and NextMarketing services stay on quotation (July pricing workbook, USD tiers). Packages lead with BIR, as the 9 Nov positioning asks. Singapore packages in S$ come later; EDGE grant rules say no work or payment before the grant application, so a click-and-buy item does not suit SG grant buyers.</p>
+</div></section>
+
+<section class="band alt" id="rules"><div class="in">
+  <h2>Package copy must keep <span class="hl">the house rules</span></h2>
+  <div class="cols">
+    <div class="card"><h3>Say</h3><ul class="ck">
+      <li>"5 Days*" with the footnote: standard technical deployments with clean, reconciled data ledgers</li>
+      <li>"We set your system up for your CAS registration. You register at your RDO and file your returns."</li>
+      <li>"Odoo subscription billed separately by Odoo"</li>
+      <li>"Odoo Ready Partner in Singapore"; "a BIR Compliance Expert" (no staff names off the home page)</li>
+      <li>"Anything outside this scope is quoted in writing"</li>
+    </ul></div>
+    <div class="card"><h3>Never say</h3><ul class="ck no">
+      <li>"Fixed price" or "fixed quote" (owner, 10 Nov)</li>
+      <li>"BIR-compliant", "BIR-ready", "audit-ready", guaranteed go-live dates</li>
+      <li>Any link to, or accreditation by, the BIR or another agency</li>
+      <li>"Free Odoo" or a free website; only the adviser call is free</li>
+      <li>"ERP"; say "business apps" or "plug-in to your system"</li>
+    </ul></div>
+    <div class="card"><h3>EIS line, word for word</h3><p style="font-size:15px">"Odoo has no built-in connection to the BIR's EIS, and TechNext has not built one. The connection runs through a BIR-accredited e-invoicing service provider you choose. If you are covered, we assess the options with you and quote any connection separately."</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="decisions"><div class="in">
+  <div class="cta">
+    <h2>Seven decisions before anything goes live</h2>
+    <p>My recommendation is first in each line.</p>
+    <ol class="d" id="dRows"></ol>
+  </div>
+</div></section>
+
+<footer><div class="in">TECHNEXT PTE. LTD. (UEN 202699888G) · Internal draft for owner review · Sources: technext.asia live pages (9 Dec), S&amp;M Alignment meeting (1 Dec), PH market-needs research (3 Dec), SG demand research (9 Dec), marketing pricing workbook (Jul). Hours and prices are estimates, not costed.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svc=[
+ ["BIR CAS Set-Up","Lead offer. Odoo set up for CAS: 2307, SLSP, SAWT, QAP, 2550Q, Books of Accounts. \"As quick as 5 Days*\".","Yes, 3 tiers","Basic / Standard / Premium by users, apps and branches; plus the Test Drive starter"],
+ ["E-Invoicing (EIS)","Deadline 31 Dec 2026. Connection runs through an accredited provider the client picks; TechNext does not provide it.","Partly","Set-price options assessment as an extra; the connection stays quoted"],
+ ["Multi-Company Business Suite","Head-office view, branch invoice series by TIN branch code.","Yes, inside Premium","Premium tier covers up to 3 branches or companies; more as an extra per branch"],
+ ["AI Financial Automation","Bill scanning and bank matching.","Yes, as an extra","Set scope: up to 2 bank accounts, matching rules, bill scanning to draft bills"],
+ ["Monthly plan (not on site yet)","Agreed 1 Dec: about ₱18k a month for 2 users, no minimum term. No ads or page yet.","Yes, 3 tiers","Essentials / Growth / Multi-branch"]
+];
+document.getElementById('svcRows').innerHTML=svc.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+esc(c)+'</td>':'<td><b>'+esc(c)+'</b></td>').join('')+'</tr>').join('');
+
+const setup={rows:["Price","Delivery","Companies / branches","Users","Apps","Data import","Training","Support after go-live"],tiers:[
+ {t:"Basic",name:"Books",price:"₱65,000",unit:"one-time",del:"5 Days*",sup:"30 days",desc:"For a single-branch business that needs its books and BIR reports in order.",cells:["₱65,000","5 Days*","1 / 1","Up to 3","Invoicing, Accounting","Up to 1,000 records","2 sessions (2 h each)","30 days"],
+  inc:["VAT or non-VAT set-up and EOPT invoice fields","ATC codes; 2307, SLSP, SAWT, QAP and 2550Q set up","Books of Accounts export for ORUS","Opening balances, customers, vendors and products from our template","Test Drive credit applied"]},
+ {t:"Standard",name:"Operations",price:"₱125,000",unit:"one-time",del:"10 working days*",sup:"60 days",desc:"For a trading or retail business that sells and buys stock every day.",cells:["₱125,000","10 working days*","1 / 1","Up to 10","Basic + Sales, Purchase, Inventory","Up to 5,000 records","4 sessions","60 days"],
+  inc:["Everything in Basic","Sales, purchase and stock flows set up","Daily sales file import from your current POS","CAS system description drafted with you for your RDO application (you file it)","Month-1 close done together"]},
+ {t:"Premium",name:"Multi-branch",price:"₱220,000",unit:"one-time",del:"20 working days*",sup:"90 days",desc:"For a group with branches or several companies that needs one head-office view.",cells:["₱220,000","20 working days*","Up to 3","Up to 25","Standard + Point of Sale or eCommerce","Up to 15,000 records","8 sessions","90 days"],
+  inc:["Everything in Standard","Branch invoice series by TIN branch code","Inter-company entries and head-office reports","Point of Sale or eCommerce on Odoo","Monthly check-in call for the support period"]}
+],note:"*Timing for standard technical deployments with clean, reconciled data ledgers; the date goes in the quotation. Odoo subscription not included."};
+
+const care={rows:["Price","Users","Set-up scope","Support hours / month","Monthly report run","Term"],tiers:[
+ {t:"Essentials",name:"From the 1 Dec meeting",price:"₱18,000",unit:"per month",del:"Set-up in month 1",sup:"No minimum term",src:1,desc:"\"Compliance, as low as ₱599 a day.\" For small businesses and online sellers.",cells:["₱18,000","2","Basic","4 h","Prepared with you","Monthly, cancel anytime"],
+  inc:["Odoo system for 2 users included (about ₱2k of the price; confirm, D5)","Basic set-up scope done in month 1","2307, SLSP, SAWT, QAP and 2550Q runs prepared with you each month","Updates when BIR rules change","Billed monthly in advance"]},
+ {t:"Growth",name:"Proposal",price:"₱28,000",unit:"per month",del:"Set-up in month 1–2",sup:"No minimum term",desc:"For trading and retail businesses that run stock.",cells:["₱28,000","5","Standard","8 h","Prepared with you","Monthly, cancel anytime"],
+  inc:["Everything in Essentials","Standard set-up scope","Up to 5 users","Month-end close check each month"]},
+ {t:"Multi-branch",name:"Proposal",price:"₱45,000",unit:"per month",del:"Set-up in month 1–3",sup:"No minimum term",desc:"For groups with up to 3 branches or companies.",cells:["₱45,000","10","Premium","16 h","Prepared with you, per branch","Monthly, cancel anytime"],
+  inc:["Everything in Growth","Premium set-up scope, up to 3 branches","Up to 10 users","Quarterly review call"]}
+],note:"Open: how set-up cost is protected if a client leaves in month 1–2 (D10 in the retainer plan)."};
+
+function pkg(boxId,hId,bId,d){
+  const box=document.getElementById(boxId);let cur=1;
+  const draw=()=>{const p=d.tiers[cur];
+    box.innerHTML='<div class="tabs" role="tablist">'+d.tiers.map((x,i)=>'<button type="button" role="tab" id="'+boxId+'-t'+i+'" aria-selected="'+(i===cur)+'" data-i="'+i+'">'+esc(x.t)+'</button>').join('')+'</div>'+
+    '<div class="pane" role="tabpanel"><div class="price"><b>'+esc(p.price)+'</b><span>'+esc(p.unit)+'</span></div>'+
+    '<div class="name">'+esc(p.t)+' · '+esc(p.name)+' '+(p.src?'<span class="tag src">Agreed 1 Dec</span>':'<span class="tag">Proposed</span>')+'</div><p>'+esc(p.desc)+'</p>'+
+    '<div class="meta"><span>'+esc(p.del)+'</span><span>'+esc(p.sup)+'</span></div><ul class="ck">'+p.inc.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+    '<button class="btn" type="button" disabled style="opacity:.55;cursor:default">Book adviser call to start →</button><p class="fine">'+esc(d.note)+'</p></div>';
+    box.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;draw();box.querySelector('#'+boxId+'-t'+cur).focus()}));
+    box.querySelector('[role=tablist]').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){cur=(cur+(e.key==='ArrowRight'?1:2))%3;draw();box.querySelector('#'+boxId+'-t'+cur).focus()}});
+  };draw();
+  document.getElementById(hId).innerHTML='<tr><th></th>'+d.tiers.map(t=>'<th>'+esc(t.t)+'</th>').join('')+'</tr>';
+  document.getElementById(bId).innerHTML=d.rows.map((r,i)=>'<tr><th scope="row">'+esc(r)+'</th>'+d.tiers.map(t=>'<td'+(i===0?' class="n"':'')+'>'+esc(t.cells[i])+'</td>').join('')+'</tr>').join('');
+}
+pkg('pkSetup','cmpSetupH','cmpSetup',setup);
+pkg('pkCare','cmpCareH','cmpCare',care);
+
+const extras=[
+ ["EIS (E-Invoicing) options assessment","Are you covered, which accredited providers fit, which invoice fields and data you still need. Written summary + 45-min call. Connection quoted separately.","₱9,990"],
+ ["Bank and bill automation","Bank statement import for up to 2 accounts, matching rules, bill scanning into draft bills. Odoo scanning credits billed by Odoo.","₱25,000"],
+ ["Extra branch or company","One more branch or company on Basic or Standard: invoice series, reports, users moved over.","₱35,000"],
+ ["Extra data import","One more batch of up to 2,000 records from our template.","₱8,000"],
+ ["Extra training","One 2-hour online session for up to 8 people.","₱5,000"],
+ ["Custom form or report layout","One invoice, receipt or report layout to your format.","₱7,500"],
+ ["Priority start","Kick-off within 2 working days of payment, subject to capacity.","₱10,000"],
+ ["Extra 30 days support","After-go-live support extended by 30 days.","₱12,000"]
+];
+document.getElementById('xRows').innerHTML=extras.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td class="n">'+esc(r[2])+'</td></tr>').join('');
+
+const dec=[
+ ["D1 Showing prices","Show \"Package price for the scope listed\" plus \"outside scope quoted in writing\", so it does not read as \"fixed price\" (10 Nov rule). Or keep prices in sales decks and the shop item only, not on technext.asia."],
+ ["D2 Starter","₱4,990 BIR Report Test Drive, full credit within 30 days. Alternative: ₱2,990 with no credit."],
+ ["D3 Where to buy","A product on technext.odoo.com's own shop with online card or e-wallet payment (payment provider to confirm), a data-privacy consent tick, then an auto email with the Excel template and walkthrough booking link. Fiverr or Upwork later; their fees take about 20%."],
+ ["D4 Capacity","About 3–4 hours of BIR Compliance Expert time per Test Drive. Cap at 5 a week until delivery is a routine."],
+ ["D5 Monthly plan","Confirm the ₱18k Essentials includes the Odoo licence for 2 users, and set Growth and Multi-branch prices."],
+ ["D6 Set-up tiers","Confirm ₱65k / ₱125k / ₱220k against past ₱200k–₱250k projects, and the row limits per tier."],
+ ["D7 Launch","Start with the Test Drive alone in December (EIS urgency); add the tier page in January after the first 10 buyers."]
+];
+document.getElementById('dRows').innerHTML=dec.map(r=>'<li><b>'+esc(r[0])+'.</b> '+esc(r[1])+'</li>').join('');
+
+const bb=document.getElementById('buyBtn'),bm=document.getElementById('buyMsg'),bmt=bm.textContent;
+bb.addEventListener('click',()=>{bm.textContent='Draft only: no checkout exists yet. See D3 for how buying would work.';bm.style.color='#D93A30';setTimeout(()=>{bm.textContent=bmt;bm.style.color=''},4000)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechNext BIR Packages</title>
+<meta name="claude:search" content="A product-style shop page for TechNext BIR packages, laid out like a freelance marketplace: product cards with drawn previews, product pages with Basic, Standard and Premium tabs, prices in Philippine pesos, delivery times, extras with a running total and an order summary. Clean white tech look with blue accents. Also called a gig page, service storefront or pricing catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday commerce: a calm, trustworthy service shop for owners and accountants
+   IDEA a marketplace gig storefront (cards, package tabs, extras, order summary) in technext.asia's own look
+   PICTURE drawn Odoo-style previews per product (2307 report, 5-step sprint, monthly calendar, provider flow, bank matching)
+   COLOUR white + alt #FAF9FB + blue tint bands, ink #1F1F3D, TechNext blue #3167CA, green ticks, amber preview bar
+   TYPE Plus Jakarta Sans display + Inter text, as on technext.asia
+   LAYOUT shop: hero with featured starter card right, 4-card grid, steps, FAQ; product: gallery + details left, sticky package panel right; phone stacks */
+:root{color-scheme:light;--bg:#fff;--alt:#FAF9FB;--tint:#EAF0FB;--t1:#DDE7F8;--t2:#BFD1F2;--ink:#1F1F3D;--body:#4C4C63;--mut:#6E6E86;--line:#E7E4E9;--blue:#3167CA;--b7:#1E4691;--b3:#6FA0F5;--ok:#137A4A;--ok0:#E6F4EC;--red:#D93A30;--amb:#7A4E00;--amb0:#FDF6E9;--fd:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--fd);color:var(--ink);letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,50px);font-weight:800}
+h2{font-size:clamp(26px,2.8vw,34px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:.55em 0}
+a{color:var(--blue)}
+.hl{color:var(--blue)}
+.in{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
+.alt{background:var(--alt);border-block:1px solid var(--line)}
+.grid-bg{background-color:var(--alt);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-position:-1px -1px;border-bottom:1px solid var(--line)}
+.pv{background:var(--amb0);color:var(--amb);font-size:13px;text-align:center;padding:7px 16px;border-bottom:1px solid #F1DDB4}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo img{display:block;height:30px;width:auto}
+header nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+header nav button,header nav a{background:none;border:0;font:500 15px Inter,sans-serif;color:var(--body);padding:10px 12px;border-radius:8px;cursor:pointer;text-decoration:none;min-height:44px}
+header nav button:hover,header nav a:hover{background:var(--tint);color:var(--b7)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font:700 15px var(--fd);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s}
+.btn:hover{background:var(--b7);border-color:var(--b7);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.ghost:hover{background:var(--tint);color:var(--b7)}
+.btn.wide{width:100%}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(3px)}
+:focus-visible{outline:3px solid var(--t2);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,60px);align-items:center}
+.lead{font-size:18px;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;color:var(--ink);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.gig{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .25s ease,box-shadow .25s ease}
+.gig:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(49,103,202,.45)}
+.gig .gb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.seller{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--mut)}
+.seller b{color:var(--ink);font-weight:600}
+.mk{margin-top:-2px;width:24px;height:24px;border-radius:50%;background:var(--tint);display:grid;place-items:center;flex:none}
+.mk svg{width:13px;height:13px}
+.gig h3{font-size:17px;line-height:1.3}
+.gig .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.from{font-size:12px;color:var(--mut);text-transform:none}
+.from b{display:block;font:800 20px var(--fd);color:var(--ink);white-space:nowrap}
+.dl{font-size:13px;color:var(--body);white-space:nowrap;display:flex;align-items:center;gap:5px}
+.feat{box-shadow:0 24px 50px -24px rgba(49,103,202,.55);border-color:var(--t2)}
+.feat .gb{padding:18px 20px 20px}
+.feat h3{font-size:21px}
+.badge{display:inline-block;font:700 12px Inter,sans-serif;color:var(--b7);background:var(--tint);border-radius:99px;padding:3px 10px;white-space:nowrap;align-self:flex-start}
+.badge.g{color:var(--ok);background:var(--ok0)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+@media(min-width:1060px){.cards .th{aspect-ratio:2/1;padding:5% 9% 0}}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sec-h p{max-width:60ch;margin:8px 0 0}
+/* drawn previews */
+.th{position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,#EAF0FB,#DDE7F8);overflow:hidden;padding:7% 7% 0}
+.win{background:#fff;border-radius:10px 10px 0 0;border:1px solid var(--t2);border-bottom:0;height:100%;box-shadow:0 12px 28px -14px rgba(30,70,145,.45);display:flex;flex-direction:column;font-size:11px;color:var(--body);overflow:hidden}
+.wt{display:flex;align-items:center;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line);font:600 11px Inter,sans-serif;color:var(--ink);white-space:nowrap}
+.wt i{width:7px;height:7px;border-radius:50%;background:#F86161;flex:none}.wt i+i{background:#FBB945}.wt i+i+i{background:#1AD3BB}
+.wt em{margin-left:auto;font-style:normal;font-weight:600;font-size:10px;color:var(--b7);background:var(--tint);padding:1px 7px;border-radius:99px}
+.wb{padding:8px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.lr{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);white-space:nowrap}
+.lr span:last-child{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.pl{display:inline-block;padding:1px 7px;border-radius:99px;background:var(--ok0);color:var(--ok);font-weight:600;font-size:10px}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:4px}
+.steps5 div{border-radius:7px;background:var(--alt);border:1px solid var(--line);padding:6px 5px;text-align:center;font-size:10px;line-height:1.25}
+.steps5 b{display:block;font:800 13px var(--fd);color:var(--blue)}
+.steps5 .on{background:var(--blue);border-color:var(--blue);color:#fff}.steps5 .on b{color:#fff}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:72%;background:var(--blue)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal span{aspect-ratio:1.5;border-radius:4px;background:var(--alt);font-size:9px;display:grid;place-items:center}
+.cal .d{background:var(--blue);color:#fff;font-weight:700}.cal .h{background:transparent;color:var(--mut);font-weight:600}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:1}
+.nd{flex:1;border:1px solid var(--t2);border-radius:8px;padding:8px 4px;text-align:center;background:var(--alt);font-size:10px;line-height:1.3}
+.nd b{display:block;font:700 11px var(--fd);color:var(--ink)}
+.nd.q{border-style:dashed;background:#fff}
+.flow svg{width:16px;flex:none}
+.big{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--tint);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.big b{flex:none;font:800 14px var(--fd);color:var(--b7)}
+.big small{flex:1 1 0;text-align:right;font:500 10px Inter,sans-serif;color:var(--b7);overflow:hidden;text-overflow:ellipsis}
+/* how + faq */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.how .card{padding:20px}
+.num{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;font:800 16px var(--fd);display:grid;place-items:center;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font:700 16px var(--fd);color:var(--ink);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 22px Inter,sans-serif;color:var(--blue);line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 14px;max-width:72ch}
+.faq{max-width:860px;margin-top:16px}
+.cta{background:linear-gradient(135deg,#3167CA,#1E4691);border-radius:20px;padding:clamp(24px,3.5vw,44px);color:#E4ECFB;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.cta h2{color:#fff}
+.cta .btn{background:#fff;color:var(--b7);border-color:#fff}
+.cta .btn:hover{background:var(--tint)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+footer .in{display:grid;gap:8px}
+/* product page */
+.crumb{font-size:14px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumb button{background:none;border:0;padding:0;font:inherit;color:var(--blue);cursor:pointer;min-height:32px}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,3.5vw,48px);align-items:start;margin-top:14px}
+.pg h1{font-size:clamp(28px,3.2vw,40px)}
+.pg .seller{margin:14px 0 18px;font-size:14px}
+.gal .th{aspect-ratio:3/2;border-radius:14px;border:1px solid var(--line);padding:5% 8% 0}
+@media(min-width:601px){.gal .win{font-size:13px}.gal .wt{font-size:13px;padding:10px 14px}.gal .wb{padding:12px 16px;gap:7px}.gal .steps5 div{font-size:12px;padding:10px 6px}.gal .steps5 b{font-size:17px}.gal .nd{font-size:12px;padding:14px 8px}.gal .nd b{font-size:14px}.gal .cal span{font-size:11px}.gal .big{padding:10px 14px}.gal .big b{font-size:19px}.gal .big small{font-size:13px}.gal .pl{font-size:11px}}
+.blk{padding:26px 0;border-bottom:1px solid var(--line)}
+.blk h2{font-size:24px;margin-bottom:10px}
+ul.ck{list-style:none;padding:0;margin:10px 0}
+ul.ck li{position:relative;padding:5px 0 5px 28px}
+ul.ck li::before{content:"";position:absolute;left:3px;top:12px;width:12px;height:7px;border:2.5px solid var(--ok);border-top:0;border-right:0;transform:rotate(-45deg)}
+ul.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.stp{display:grid;gap:12px;margin-top:12px}
+.stp div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.stp b{font:800 14px var(--fd);color:var(--blue);background:var(--tint);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.stp span{padding-top:4px}
+.scroll{overflow-x:auto}
+.tw{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--alt);font:700 14px var(--fd);color:var(--ink)}
+tbody th{font-weight:600;color:var(--ink);background:#fff}
+td.c{text-align:center}
+.yes{display:inline-block;width:12px;height:7px;border:2.5px solid var(--ok);border-top:0;border-right:0;transform:rotate(-45deg)}
+.dash{color:var(--mut)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.fine{font-size:13px;color:var(--mut)}
+/* package panel */
+.panel{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -22px rgba(31,31,61,.35);overflow:hidden}
+.tabs{display:grid;border-bottom:1px solid var(--line)}
+.tabs button{min-height:50px;border:0;background:var(--alt);font:600 15px Inter,sans-serif;color:var(--body);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{background:#fff;color:var(--b7);border-bottom-color:var(--blue)}
+.pp{padding:20px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ph h3{font-size:17px}
+.price{font:800 32px var(--fd);color:var(--ink);white-space:nowrap}
+.price small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--ink);font-weight:600;margin:10px 0 2px}
+.meta span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.meta svg,.dl svg{width:15px;height:15px;flex:none}
+.pp ul.ck li{font-size:15px;padding:3px 0 3px 26px}
+.pp ul.ck li::before{top:10px}
+.xt{margin:14px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+.xt h4{font-size:15px;margin-bottom:6px}
+.xi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;font-size:14px;cursor:pointer}
+.xi input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue)}
+.xi b{font-weight:600;color:var(--ink);display:block}
+.xi em{font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 0;padding-top:12px;border-top:1px solid var(--line);font-weight:600;color:var(--ink)}
+.tot b{font:800 22px var(--fd);white-space:nowrap}
+.tot small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.pp .ghost{margin-top:10px}
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 32px));box-shadow:0 30px 80px -20px rgba(31,31,61,.5);color:var(--body)}
+dialog::backdrop{background:rgba(31,31,61,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh button{background:var(--alt);border:0;border-radius:10px;width:44px;height:44px;font-size:22px;cursor:pointer;color:var(--ink)}
+.db{padding:16px 20px 20px}
+.sr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.sr span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.next{background:var(--alt);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px}
+.next ol{margin:6px 0 0;padding-left:20px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transform:none}
+@media(max-width:900px){.hero,.pg{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none;overflow:visible}.how{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.th .bar{display:none}.cards{grid-template-columns:minmax(0,1fr)}ul.two{grid-template-columns:minmax(0,1fr)}header nav{margin-left:0;width:100%}header .in{gap:6px}table{font-size:13px}th,td{padding:8px 6px}.th{padding:6% 5% 0}}
+@media(max-width:900px){.pg{display:flex;flex-direction:column;gap:0}.pg>div{display:contents}.pg .panel{order:1;margin:22px 0 6px}.pg .blk{order:2}}
+@media(max-width:600px){header{position:static}header .btn{display:none}header nav{width:auto;margin-left:auto}header nav button{padding:10px 8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pv">Plan only: prices are proposals and checkout is not connected. <a href="plan.html" style="color:inherit;font-weight:600">Read the plan →</a></div>
+<header><div class="in">
+  <button class="logo" type="button" data-go="shop" style="background:none;border:0;padding:0;cursor:pointer" aria-label="TechNext packages home"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVQAAABECAYAAADeM82aAAA/PUlEQVR42u19eZxcVZX/95x736vqPWEJq+wodCB0p8M6Op24oqDOOFbrb8ZlcEk6ieigjrig1eWMKyIikpCIzKgzOnbpjOOKa7oVkaW3RGjXcWdLgKTXqnrv3nN+f7yqTtLd6XQnAYnW+XzeJwSKV7fuu+/cc773e74HqFrVqla1qlWtalWrWtWqVrWqVa1qVata1apWtapVrWpVq1rVqla1qlWtalWrWtWqVrWqVa1qVata1apWtapVrWp/MqM/21+mStkuUFcXlIi0+qj/LB4qITttzeagQPX5Vq1qh+wly2aznOlW055Vm+lWk80q7/mJrCpDlapzVbWqVa0aoVbGqopsF6gHPbxk6UoFgHwH+dk+vHqT1o7b4rHWSOkz/1h3/8E47PZsj0HPn+AXrwR6sVKQI/lLXqSZTLfJ5zt82/qtfw+1rxVXKBJAZMJQGO8evGnZj5FVfiLnKZNRs317D832zJYMr9R8fvZ1udDfvb35aNrn2lsJ9OZW+mqE/uQx+2RO14eX7nb4+Q7yIEIOUABTL052i9qfDReOM3XBGeLc00xgz4Zoc4HdKQx7Ilkuvfrz/kumhv/p1hdjPHHNC1mApL05uD/JPPRWFygAbN9+dLIOiJ9ma5qe6SY9QASTqgdFhQ0AkBnOU/4JHNM+HWbvHvDEQTq6fL7DV9dH1aEuGBPLLAVtv6+HlixdqfkOCIi07Dj3crKXfnzsqIba9KkaRWeRMWeB9Oyf/bJ4hlqcCuW6sCYNKrtg8QCJQBzS9Ufxawqj8gjIXJ3pVpMH5hE9ZBnISdvqvpPU2ivEOQHJExbRk5KYsM54V7h38Oa2LwHKwF92pEoiJReNee+KTklZCcyE+Ikex9Ne89OG2tT4OhKTEhKFltcFqTKn2Hv3wNZN9MmDjZpbV999hbHpk7wreaW9YSwAYGIqkdx638YL/nAoHDj+AuDBTCbPs29eGTkU82efOMfZRZnhLtrenKRJvehJUtkcdHpk8eLsbxbJ4qNOIh89jYLwHIg7y9w4dgYIJ0sUHRmk68Bc9rjeQyWGiwoqMcdEBDBbYgITERH5aAKkglUAkM9A5pduLaV8HnAGp6fTi7p8XMCUt35CgnQPm26CG5v8KoAvZTKgfP4v/kiKCGQAKCmYQAzBE/lQCERqU24RwB+06QaIumnImcKk6tHa2V8czNFnMxk1C07/y99DoH8ytYuWaWkcRNP9gII5BNz49wH8AVlQckBXtbnClHweHodPhKoEBTIdeUYmg+339dBKrJTclOPM7fXp57xlqC5sOv54b92ZIPs0ZpxLwFM902nwxWNsqp7ZWBAB6h1UHNTFiCZHPDMl7xcTMZESEYJ0TUgGiEslITADBCgIBEPATgDIdoFmRL9z/6I4Lo44dSVRgJ9A9+GhZAAarb4IT7K0Tpyo+p1xcbRB4RS6x05LosQhEQcfX7b+rrvyN9EvDjRSFcKuuDDiJC54AGa6QyUOQQHH1Scyj7cYpMs6h5YYpnONklP2lDwuo0TGumLxp4O3tj1wsJG+Peh0fRi0vbmHpoB4AvKAR343zJPJ3hs+5OpPSFtzqodvZmPOBvQsMub0WKNjg6A2xSYEMSV+RGKoOMSFMc9MCiIiJmIkfxKRAQhKEFaoTdcZEwKu6H6MWL/EzFex4RNUvIJY2QCeMAAAPYlTlIXm30qghRziUZKi07TIQ3T++C2BlKjKTniyHpFaIlhoecvenYhDfexNGC4yPri1bXXfqtOGIflk7ejClp0aIlgQiGY41GR1qVB1fezH2rM9pjcHZ6EZm2r6RFzYCdJkOgUONlUP+GIngE3t7T2mt/fAz0zs/NP1pbS9+eiK40zwhunpeqbbXHLKuceY0J6CWM7kwJ4Nxbk7xJxmyZ+kJqwNgtokfVEPFQeQg4smhGlSFERsGAQwMaPiOIkoWbOU+DSFClQRpOrZhAa+VBpQ0AeF+FFj+BpSPV6cU2ImhbI4AMR3AsCSpQtd1AhsqsEIJg1o/gGquCJU984uOKhhIjPflN/YoAFRXKytvhKHma8lMi6acLZm0V/54vh783l6R3t2i+3NrXLV2fkTWE/5nUR8uriCqkYOjmzZuzl1BStw8rim/JlMt8k3Z3RfOOe5a3+4uKFuyckauzMR2HNI4qeSCZsBdwoJNZp0PYgNCAJVB4jARxOqruSJCSAQ7w47GSCmyma7j01XVQQAgrCBjQ3g49I2itx7gfh2aO0/GZa3G2vgihEoAVmV2bCL/ISEZhAAmu+bn0NNQGrAevzET45k1IuHmRf8RUriGfReNqll3pWEoEQ2JPVRl1cdssJWWGVuR27Uya6AVX6XjAdSfTMOL6fqi6OeberqZZ19Pb25Fd+q0L+qs/PEWu/KlYJegCl8SpJlJl5ndybIsyUAh9ahVh78ydkt6WN3LnlKKZ442dj0MhJ3Lhl7JkFO9y4+2qTShk0AQhrQGKoG4iIVHwsxKzEqPpOImCrfuTtLov0SY1XVg0Bhqp7JWoiLBhj0ge416S++7FPx84nsj22aT43GS+pjp2xM4k0JakIicfTzInA/oJSbN5aVpOb9m1c8AuCLC53Y1jX9a5ntMlBJoUpEDPL6nYFPLr/jQAH16qtxmIECKqTqYcjccuFrt63If+rc7chmGblcdXN8Ii1HCiiJ9J1CakDTQBo8vodSCSjbunboZcz8D/Jw1ByheLy1NTVsUqAgOS+BOEA8fDThBaxEIGYqH60zEZEhwh6p+vxKCXSPjySOVClMN5pyhHoHNL7+i2trvpi5YfTol90SddvAZiT2KI5NOma2tDvMBQHCFiwOd+U7yGe61eQ7FnrKp5TJzP8wanszaMkw9FcYCKZDZp60MZNRA9xngKV+//zLHupduVBifwVz/ZM6YNr9258MG8HUnGChOOZBhqksLvI21XBipKVNAP1NZqny9MPZJ0tJb2Y4X56nDIA88s0ZRRcUh3Pptiqhq4vOf+Sni52nU9RFePzc6XSHmuk2yJM/d3Xfucz8X8QGpBYqMSQuiLiiErNykpwzsQGAxHHSboxzVu+4oDlQD4DDmkYDeHjvvgvghi9fWf81AMhsLL4JjPeyCRqj8TEhwyBiO8M1K0gVEPDtTxjVokx5Wd7ZpzN5g+TzefKZTDfy+XP8QZP7VSnTAU4cb48kkc8eiz+b5Xas5AT3hjxuzm3W76E9a3+5HT28ZHiHHiq+3/7GkxnuIiA/C79w9waZ7044z487nloadzbd+OKWNQNvynfQDU8KPLX8TKYqrWaB9cpaCQCA9vYtdt6be/ne+13aC6jymqoaW6Dt6MjzcD4XubUvuoRt+igfTQjRbIchxO3ZLRa/hW1fuWWW13B+v31vJ9Sc0eTWoqoeEpWgkJhAFknYuTvYTMLPhTv7OZysqnpS5aCmyah4iI+/CeUb/veq+m8BwN99YuJCMuajJpW6xJUm4CZLntiYfYxBiY1xRSlB4r6F4KdPessqZ4bzlCfyU0UKieOlttVfqQnqjtI7r7+kgFxOerE7vUxw8fv0UKWce+Lse34PMt2mbXE6BRwf929eESf/HbJn2ebj4swq85Lr8HtGgW2r+4KgLrJ3/vHiCHnyUxsklX9Dd+ZxdaxEanw07tkEH1q+tv/23lxb/58KT929BnY/k/PfPnxkaVd0HMeF48iYBjDIOx1nEzxkatLb+z/W/GBv7yqXrLGEHD/n2Kc970MRZebpwEt5W9f1n0HK74e4fVBmCKQ6Vt7k3KGLUHMkyCpvy+G+ts7Bf4AJb2I2i3w04YjIzu4f9wYk9opRaf4RKQEmqGky0Bji4m+q4rqvvXXx9wDgRR/a0RDU1r5boVcZY2w0vsszM4PZzHFPNZZJxP+yppj6DQDkDvua+PJizpHPA2h9Tf/xXJtq93HxYmP4aeL98R7S4CeB1tX3jMHY+yH+XrLmRxT7H+YTPBgH/TJns0mEl0vucf76oad68Epx0YVM5nSV6FhPSBPEtay5Z5cxwa9F/DYl+uEjjxTvzuepMOXMDplTaTbIUZRPHOhJYu2zAW1XwSmC+LjipAlbF98TaefAgwCGjTE/RBxvyW9e8SCokp09Xg6OSMUTmzClQp9e9pahC/O//0Xxia1uStL6fC5xTG3rty5X1ZeoaLvbVTjTQI/idJ2pBG9sBOojSLH4aGtn/69B1MPEX+rfQHfl8/AJt3aa0lcZH27tvPvloOBidaUC2PB0LhgEYBNqkUofG95wwcPIdtE+N/msMoikdfXdL4QNn6k+KmE2uo2KKpBiIFZKYAoSTcEEJ6nIM5m5SVxBk9PqvbApFlcESF953pp7lrIiTNj0U67Ww9g0q+vt37jiy9ms8lx+xM62uwBK/Tcv/1zLmoEhBm4Japou9sVRKZ+Q0cGm9Hv4PCFNHKn3JZG49FVm/fhX//no71c+9OIbRl7IbD/AqZqlrjCCuBB5NsbMxgSgvVMt4QAsEd29eQ3FCX5K/nCOSpEjyefhl3f2XQQy6xRyOREtDlL1EHFg8tAyeYCIATLnUFDzPBX3FmF9qG3d0Bfg3I35zSv+74Cx1ky3QdmRtnQOPN8wr3denmnCdA2bACoepAxVKePnDGLbZixnxJVw9NE1P1+ybtvntTj6yfytT3/gYDFfVSJks5zPnROt6Lz7HKHgbUJ4kTGpJhASap7Q7o2fzZnE9q9VtVOMf6xt/eC/2eKj1971qWc/fEBVTfNP/dnHk96mFy01ExPXI9+xOkn9nwCdiEphQQ66fP3Q81T0KhH/bBPUGvVxmfftIXFhiidNCXTFRHQkmeBIMuH5Ek++tW391h4IXdefo6/vdW8AWXQhhxyxBr+GDT7PYV2yDmgGWwcmbICM7TgZoP+3T1y57LRb1/WfQbCfN2FdnUq8xwF9RTPJwwR1iCd2/FRVnxrULjYQl6B+6iFxAeKKMt2ZVpA49SWYoPZSNuGlMyrexcPWHIFo5P4mAF8eHp7b4/G+cMNMRs3QpuXDxR0/X+ni4sc4rGOyAek0cuX0dFv3RP11n47UQ5WCdKMhE6qLSl8yZJ7+9auP+puKM33xRx59yotvGL2V2X6FoEvjicccACWaIyqdjmUmX/YjANh+3+Gr/ZrJdBvkSM5d+8PFreu2fQJsb2ebfiWpLnbRuI+LI87HE7F3xVh8FIuPYu+KsY8nYpf8N0+EY8mm3wQb9LeuHXpzGefUhcgaZjJqkO/wra+944zl67Z+xdjgG2SCy6CuxhVHvCuO7TUO70uxd4XYRWOxK446dQUl0NPYhl2Ubhhq6Rx649Q4ylHvQs++hJwil5PlawfeKhzezTb9SohrcqVR70qjscSTkfel8pyUnI8LzhXHnI/GPKkcQabmLXFqSV/LmoHnJPi2Gjx+Z1TGlUadCWpe39p598t7c6vc4/l9e66dlit+cPTy9Vs/Q2RvMyZ4HiQ2rjjqJJ4UlTh5bRMajiHAVGpdVZ1KXBBXHHXqYwKZVTDma8vXb/tM82vvOAI5kopcZi5Hksl0c/+m1rtdVHqN+EhdabQYF0bdnpcrjrto9IHIhqmXt64dekm+Y9Z5Lx+SkUKxkdnWxZOPllxxbNq9dkXqojiaeOQ3SvRyAI+4woiLiyNxXBx1Lhr3ql5Bc5HICT6alLgw4maMtTRRjAs7HQFj85lvnlNNJ6s8nO+IBje0XKVeMyD7sAnrjWp5V6Uk5Z8eJe4j5deyM6Yg3WhgA3Fx8b9J6Rm3vXPJS7/2tiN/XPngZR/Z+Rox5i5jU1e4aEKcKwiSQyea1yGtKkBs4qI4VX83AKzEYcrjLKfFLWvubA646Yc2SK9XV2JXGvUqXqAAMVtjawIbNgQ21ZhcYX1gbDogIgsF1MfiiqNOJG4yQc11y9cO5ZvXbalPsMP9O9VK9Hbe2r7nUrr+R2zCF/poUlw0MRUWE9He4wgbAhPUBcxBQFBWIlFXElcccRB3tA3TNyxft/W/mtdtqU9SvoVUhSkluyaXWjr7PmRSjdeqj2tcadSpiCOCMTYdmKA+tGF5LGGtZWKbVKARqXp1xREHyIls7TdaO/v/Lp8nj0z34+dUFSxxQYmDDSvWbjstnyc/Xb/3UEoMlmUPl5vaRXewCV8p0YS4eMInBTOw5VRmjipAKkeqsCCCjye9j8bEmNQr06m6H7asGTiz7EhNhW6ZyajZurnt38SXvmxT9WlAicqVZZUrqeCNlCA3nL9++Mh8c9dem2omo5zPd/jW1fdcaYK6Z7to3BNRatp9jIIM2TBg4isDG/8WQBNBLaH8GZCZjwgHlX/jbOMkIqs0P6YP74e/JQlup6Z/wzlf9L70dPWux9Y0WUAVqjKPQ6myIyUKapoMGRt7V/ocmC/59jXH/d0333XMjyoL6rJrHzzn8o888k0bpD4FleOiyV0+ERTaM1Sn/Yu7EsQEFgr59SM7w18mu+fhdyCVzSoj3+Fb1/YvY1v7PQItjSd3ukrOQyZkm24yABfFRwPiSl90xbFPxsWxW7yPv+xdfK+SiW260ZCxDFKCenXFXc6EtS9NY/F/X3TVHTXZLGhOZ5bpNvk8+eWdQ5cbDr8K8UtcadQREUMVZMvjYC6Kj7aKL/23K41/VuLiF9RFPxDxD1BQwzZsMOUySlZ16oojjoP0y9J65Nfbrv6/pj0zi3lEeyRxQaDxe9kEb3OTj4lCPBFZm2q0YAtx8X3q4i+7aOKzEhc+Lz7+oQAjNpXMh6oqEVv1Ja8+tsThZ5e/cVsb8h0JRnjwhyk6yyJlESdswsWi/tb27BY7PJynhW0m81s7+Tz5ZZ1DrQB/C8AZrjjqkih0lnI9VVWoV4XTRKBgN3609ztmiJjj4i5HbJrZ2u8kG0PH1MaQb+5SQMlSap3EpYfYBAydFtAQsfhIOKg90fvJa5HLScLMSFL9fJ582+q+s8iG7ytnWDxboY9NNRofTfx7/8bWrxc1feTBHirh8RdHSWhDmYya/Ab6VSbT/ezfndCcI5t+F0FJJfZExsyEVVVVIURsgppG46NC5F30ORB9/LvvPn4QAFZv0mDzGoq/9mC/uezaR64G6J3Gpurj4ohnIiY2ZkE0gYqJqgkALeKe295EpcMSP80q53LQZZ1DSwj6ZQId6+NJR0xWVcWmGoy46Hfi4s0apvNDH1/6y9kkCFvWvPgsjYovA9EaG9Yf40rjnohsXHgsDmqOeE5pwt2cu55enRwQzUIPSzAy37q+fwWBvyASh+pjIWILVbHpRiNx6VfOFW8WNl/ddlPLLzBLVR0pX+hd/Fri8KUgIvElT0TWFXfGQXrxX/vRXZ9HJv/CTAeQh+6HWqVULo03AF+gcVEVCmPSRrx34kqfYtJ/q//ZWH9v7970pAuu3Hqid6WXKNFbTVj/FB9PeAIbFefZpmokijY3Z++9eBhd7gDK7/d+c0xA6mOdBvrtplLVLGoffVje3ZtflW1v32IPpoZ8trXTuv6nx8MX/xeQo3xc9LMeLCtESZVNaIwNDZFJfrEK1McQV1QlyHQnTETWRxPOpupPFl/6n+Z19/5VDpgElJAjyWS6TH7DOQ+1ru5fb8L0l5w4oWkvbzIPo94EtVect7bvS/mN9PVMRg2G88irkqwd2GCMbXCloqdpc6iqwjZtfFz8P0nZq6BKZv2AAJUNoQybl3HJ/ZZCqYrOLo/pVBWk88tweUGCulnlfL5D7v7YOdeo4nkA/8GmG42q+CTPrjhS9SCmIN1kiLjo4+jfoXLB97InXPG995w4mMneGwLA5jUUP+cDD/z1kjNOvp1t+v3qo/qoOOqJyEwtQloYI2vvaJVuP1zx02x5M7PqNnJYc6qPE6aFAt6mGtg798kwsssHNpz7/ilnmlXOZNRkMmqSCCsnQ5uWD/ff3Jr1Qm3i/ZdsutFA1RNxEBd2OZNueFXL2qFXJana9FQ3iZqWveJbdfD07wBq1TuflApDTFjH3pU2kHcrhja0XDflTLPKmUx3eQxKP9n4jJ2DG9puG9zYlvHA8xT6axvUGYV6ggniwk5nwobntxx9xj8n48jPe12qi0QJYoI6VuCXytQ+sLGls3/Dirt6e1e5qbFkug2gdPeN5/2xf0PLx1GUi1R8jwnqjIoXIjI+mvAmrF2e2l7qQC4nmYzs4yUszHlCwCaEQn8liv8xqXqqlEzPKE0tjXrm4JrlnX3P7O1d5TKHCGqorB24ic0mTD/Fx0VHs4hIqKonG3AC4/k/Slz6alwavdkVRjb7uNAt3t1LNkU2rDc6W7RKZF00HptU/bKUlP41caTJs8vnybdnt9jBzW3/7X3xliDVaGadB1VSccrgG9tW9zVtbwbl8x2+ZV3/WhPWrXKlMT/L2BXESmAhxeqtN7TuSogUTGSCRTbdZG2qMbDpRmvTTdYEtWZ/noODWk4+v/dlwrq0rVlkFag/9GpTyWketbdvsb0fa/72BVfeeQnMopttetFlPhoDRB1ba22q3ogrFsSV/l1id+MP3nf6TwGgPas2odtQ9Ky3Dx8ZNB75bgBXEjHHkzs9MTPPQYWaNxeL2ERFJ8bYOyv4ae9hdgiVy5Fv7dz6Ig6Cl7jCqCPixJmG9Uajwr8Mbmp7TzKnW2yiLZsT5Ejy+yDd9+Za7wfw0pa1/ZtsqmG1i8Y8gVjiCYXqB5uvuvdr+Y8u3QnaTeVJKFod3nQOXmVTtUvjwq4Kfc4bW2N8XHrz4Ka26/c/DiVk8pxBBvmN9O3zXnXHX1M9/Y8Jas/3pQkhJuNLo8Jk37Vi7bbu/MZzfzPfEk2Fgk3KKPRXrOZZAxtb/tCeVdsLCHKkM8aiSm1r+m3/5rYHzl37w5cEvu5OE6SfKq4kIIKKU1Vdh6x+Lt+1L7XVGgAxzUm1VrKsst670lIT1DzVx8XphHKCCCkLg8ytLVcMnJ8/6X8fLeOIerBrp+0N2/6GyF7mimOzUh4V6k1Yb8RH/6cu6nJU+PpPNj5j556faVu9KRCsuFi8vsmEdS+RuCCAMPaiSZJ1xRFPJljftrrvM/nNKwYqJ/+9uZUeWWV+8Ndv9RhtN0HNmTPmgYjFlbxNN53qUfhAb47Wta3uO10peJ/sg4SvKhLULDKuOH7d4KYV32/Pqu3NkUMRu7TGv9tF4yFUVBN4w6v605nNK1SczsRTVdik2Lvi10hcv0IN6e5IVaGCyZ0pYvOj3cUgh1a+T5PdVE3+RvojgMsveevP3kYmzAWpurSPJ8Ykjj7jPN94xwdO+XkCwalZvBO8eQ3FAPDs9/6xg419Pwfp031xRL2UhMmYspJUonNaGfUCqFkVsX4TBKzqfjP5MH4OALku6JOu2m8/wiyZTLf5Fdy7VJOyXlX1NtVgJC7+28CmtvdUHNh+K24q5P4yvjWUozWtawdPtEH9C1w84dVHatOLjkNx/DUg+sju1FMpnyffcuXA0Yjln3xpXIlgVNXbdKPxpYnrBjetuD5xXl37GQcp8vD5iuPNXXL/Wav7XlxrcQcHqZPVRSrqxabr631ceBNAb8oMz6tEU5P3jUoujl6xbfOKP7St7gt6cxTPRQntB+JkHM/Y2bq6fx0F/O2Er6IscQHEdkXLQ4NnDdHy4QPTMlWAUNO/acVDLa8fuEJD7iVmKmOqNMOZpBpP1tTkBuRymfbsFtvb1SUH6lTz3Rlp79piRx6O3mXM7FXrKpJARhJ9s5QOXjF8/TmPTVU49fRw0hdrh+Y3d8QAfgDgB8s7t/4T29T1EhfLfLjdYhyqAmNTVkTeBuDlu9vRkGaGuzmf7xg5b83gasv83eR56YzU35dGhW167XnrB7u96BprU4tcseinO1RVFRPUmrg0ua2peOQ1mUy3yecSqGrrp1t3AfjXGZBTZ99Fhu0r1LsZ86EgIZtmiPv84MbWz82HUnxIUv7ZIYAsA0p3fOSsD7PEK0XkveJLrT/44GlvuOPa036eySSdSPMdkM1rKH5e9sFTnpW7/wvGhl8g1dPjyZ0eRLT70EmRKEYbJDDCbM5U5075NcFPoejLv4UKmW41h1MtcpL2kf7iiDMvYjYX+GhSoSA2AYsr3u9T9GZkszwVDS4ku6jUapOsEx/vImIGMdSVlBT/2La6L+jtXeWTLKQnyRRi/D8T1h0p4gQKNTZtfDR531jY+K5Mptv05uAXMo7e3CrXnt1if7Z5xYMQ11nB7AhgiSYU4l9+7tptixM+6NwHNaoqJtXAqu6WbZtX3NW2ui/o37winu84MpluM7i57XvqS7dzWMNA0s/E2JrAEC4BgPaengN7RxSu+bV3LB765PI7xJf+1YaNZjrlcDeOOOZMWPfSls6+tb25Va7twReaA147RDq644hL2AQrfDyps2CH3oS1LD7qC3f88u+Grz/nsbbVfUEF++ztXeV6c6tcueCCMplu096+xQ7cfN7H1EddJlXP09N/IrCPxlWhl5+3ZvCUfL7DTxV/VE79N7X2iIuuNanZ5wGqJD4CO/dVEtfhS6M6W6pPxBDVmERf2/vpU4v5aRzm9uwWW7kuvfIbqfbsFmvFL9pvnqPU0J7dYttfvSW95z0q13wPKQ9OsT+XEyCXVLxct/QuAHftdgrA9uYeqkQuz8r+cZ1jn7NB+igXjQoRT4kB7N4sSMlYKNM7CHgLs12i6maA+nNGqFSGopV+eDjip5WGdET6ErI1gItEoWSCWvbxxMe33rB81wHXguc7fPL/tv2utbP/FhPWv9UVR1VcEWRSzY70AgA/Sg6oVvrydL5ExSmonD2YACD911/d+NTSCe1b7IEQ8ntzq1z5oPBbrZ0D+aBmUYcrTTgFYFL1SziefDaAfCYDnkNHQYmIJS6UANwEVervWpjwTaU2XNXmmYO/Vi1oRX83Ft+KMl50oM3wolp2yGZ5CG3/0vrwQLsN61eV6T9mRmlqaVzYBNe1rt32o/6Ny7YdzNpR9X9rbC0kLsnMoElZVVQQv+nO5kyp/dVb0vj5mGvP9hhgZg37dgDjixvo0mW/SO0ojb5f4sLfmKC2ReJJ2c3tJFIRb9P1dSgVLwfwifaelVwpR87nIZlMt7nv2FQ2vX3iOSasbUtq6nnP1J+gHiBTD90nPO2DdJP10cS7Bza39c32Huz590ymW2+78QW+Zc0981gXKr25Va69fQt6P73K/UlboOTLNJN29CSR03Bmqivkqnf/qg0cXstBapXEE4gLI57NzPp7hfpU3dHWF0bewcw/t+nGJXFhxM/EVAlzywSQjYtONTws8VNKIkQlwuDT1UcAKTGx8dH4BLjmC8gq9w5jQYT8vayrB8gq60OD/yHx5FVJGg9vgrSVaPKZAH7068WnMUD+3Cu3nogoalNXJFIlMiG7ePL3Ume/Cij19h54f56kt5dSHf2kMwY+ao31iYAMjFq+f38asAqICWqNj0t3D21q+yk2JBHWwprKrpTkVYrvkliVSI0CIuLBbE7e8zMHZI8BuDEJOmTN4GtI4n42wSL1TrAXDYhI1SlzqgbefaZtdd8l/cd9tYgH56/GnxnOU743k0T12v909VGla8Re75gN642LCl8a2nTBHWUJiOJCOqi2rh16DzF/RYn2XoBUpomRfxaAT6xcuVJ6e/dgCqEbyJ0Tnf+6wdd5kh8T2RCQaYAeAep1Nt5oMvY666KJ2xuPGflwJqOmUkaLP8uup1OCCEp5kDznLUN1UXrROxR4q2Gbigu7PPPsVChV8WHNIhsXRr7zjbcd/cHLrt1+e6Lmv+DSVjFByOrd7+rH8dPDDj9VBYh0WecdS6DhmSoKKCkHabi42D+0YenvsECdhFnEqxwADAFbWzr7Bo1Nr/BuUlU9mLBiz88a589im6qXuCAKEmPTjLjwg6HrWiYOug6/DMPcvhE7K5nNgjRgFUpsQVy6EwDaV/aY3oVyEMtrQzl4QFVGQGYR1CcdcgiLympLBwwXmVSTTh3Y5Vp/e966wbWBTX/ByYRLnN1etEz20aSzNYvO88WxjyCXW6erL+eFRduk57z2x8cQwlPVxzPKGEmJyv/++NbV/TcR730As5+kmFRJ4H2T+EiI9oYSSInElwigcy+66vc1uRwV9tIqyHf49vYttveW1qGWzr5rbKrhI66408+sfJxtE1ElDiDixwzM63pzCXvjCZVi/JM06StHTU9/x88uLXHwERuml/rSKJyPypEmzThkSjCrlHEuelhTqX944YcfWwbGJa40lpSZzjiUmluuygQEp+jfvIYms6qco8NIEKUr2ecDU3+ieNek4hNs0UcgojNb1w7eRqpWSQ9yIXFZ1FZPUIlBYIZ3gMoZyHSb03b+WvoBkPjTKaiBuqIk004Qla0A6ECk1OYS7ZgmGadzQwmV6i4FFD874NS8/K1W/biQThDZRaqiUAVU6g6VnmtvbmXiTDa0drd29j87SDW8Pi7umuFMEl7uiLdh/drz1vZ9nbx/bL4tc8YfbKBym52jAb+oXJQ4s6jAlWCC9MUcpi5WnTeatlcdvo/GZ++7ltTPnzA59sCxAH6TiJ7sdnpTh9nHdF3f+tCLXmDTTc90hREhZp47GVcNaupNXBh9+8CmFT9/skanh9ShZrOJ83r623/VZkzqmwAhntzl2JDZd/29KmAUbISc/8dvvq1xx2XX7nh3EDaQK8YOILugSIyojJ8m+qc9XQfQkO9PeSBVPh11ThqNtaxxrCBmFQfi4Di24XGqekhAYSJK+l6JSwQi1ENUjmlbfNriiioVODxq9yaopCpgmN8D0CXDK/WQFWMeWBRIKgIywU4AOJjxPFwXRUdNmJhtpbJZgUPVE2PKmaz02axyfsd9b6Z44q9MUNvs48m9ccRkNkh8SVmxSYmK4kszUve5JyVuYhMYcfs4eyCCxCXxcUkOqG6BlGattEo4Z0ocpAk4HsBvgK7dgqoVqKe5K5GPXNfxGh8Xb2cbnDA7nWkqfPImVW9ccax7aFPbxgR75ydtkc4hqyGeUmGR4qmAgbhinPDf5twCfZBuMhpF7/nGO4+57bnZ3x8Blb/1pQlgn7WzNBeEalzJAZCkId9wXg/3LhqVP8XH4kvjJYkmDsnlS+MlERerklPAqXhHbNiRqd9N51WZeuO07FktnkRtixWMysuVP2iFvce7J/zwcJ6GN5wzLqB/VEUpoRbrdDEMVhcRgU5gtqerjzCfWvTd0kkl2a+XJCWCMqkyYYGXgqAqs12q5MFWAgobKwHCTGiwS5FVbpzY/jDUjxBZmiEIMi3mKveH+x1Auv2mHsKTuIr80KX8SdcEkKk9MsnUledKJ1TFB7WLrYvGv/yta45/Xzar3F+381IOUye60mgCEdCCeKhqbMgi7o+uPry3wsk7nM74p1xCYGMkkeMUGdfYkDmoTT1+i4kg4hazmvQe0mWlqTiNoASCeElV2rOgags+vM1k1OQ30j0ta+6+xqYar3XFEVcW4dg72FNXdjMLy8m9C4tgmVP5nTikhBd7qI8APJugFg4jTbudwt7W3t5jenOr3Ehn38dsqmGpK+yarRJqb9nD0riwTb+1Ze3At3s3Lv/uk7nZ4SFzqNvv66nI5R2VNAzfx45PgELEBrXGu9KvHfzrKtJfL/jgQ69mDUHEumDJf1XlgKER9eU7aLwCQRxWb1y5YwKzjqnzHkRGAZ/UqMf3OD/6eVaEApVDnqioEhnjA5Pekc1mOZfLiYo8khyUIXmexBDxTzlYOtFslVyVVr9TpPI/0+6g+TxJJqMmv4k+0trZv8qmGl4we3nlwhxp/XFtmuzFNaOe4klSrk1O0fe6j4KYROIHIRghxSHlaCtEyBWNejsyh2KZa+3c+iK2Zo0rjnii/fZmTwoiVIhAm89d+7u2/JKTRiqthv68D6UAiI+OJdTs2/epKrFVEEci8au+964TH4UqXfr+B88G8SofjWmCndICT7NJkyIM3F5uxX1Y4ad7nihz8dEHhOpHiM0R6r0SW8DHI1s3nX/9EzGMU8o8YoX9vfgYpGoU5KEKtsE5B4tZzlrJNZ8eWn8epvlmJIdqZuD14koDbIIlM6lUC7Mlw8naGXcj22sp/SixrU1od3tlz96m6q2PC/82+Mgv39O2+LRU4bH0gpgR0bHhPt/IMwAURu+n3lNWRlPFP3tsnPkc5MI3bjsmjmWj+kjLItY0H2kxXy5PRfTIx5A7+dWZpWqm2v8c3C5Q7lBAqeSgs+fJ4VArLxipHqsq+6Y8KbxNN1hfnHzzd7In/OjSG36Ruo2oxB98+B9sqj7wpV0Oe9Yez3DKtM+M35ccjA3uAIAlSw/H/lHJ6XX/Zjza2jnwf8TBERBH3hUAwoVtq/tOqj+u7YEdw3k+uvnoA94sxh9soJHUdp7+OjSVRqV/c5vL57sSx27lF+rcGNg0kAqpLwHeP/2iq35fk78eRRyEHFMSBXfpis6tS8WaKySeTHioQdqod78c3Nh28xPbIuQJbWucRKk3tT3Q2tm/mm3qfyVRYzo4wEiVfk401to58FM2wVO8xII9DteIQOojQN1lyGeu6QcKh3J+fzXngWsX5UESR30bOKw93hVH/ayH1btbPcxU6CqOeJtqeFXr6v5v5DvoC/PtsKDqHXQu7JBASqcBpFi55aA2dXvoUpkkGmSbWqwiSf++vSt2AVVn6xZbV5z8r+9mT/h4+xa1t61ClLlOa8aih14ucSHJSRbY5U9V1QRpEu/uT3mb4Kcdh6egdHt7j+ntXeUUA3eSCVYgLqrCexs2NogrXtqbo83t7Vtsb/5x7ZqpUKVBogdaO/u3sg3/SuICvCuJCetOiwqPPQs46WsH0zKkBysZIOfl7mxYc/xLXTm9CGqORGn0gRsS/maPeUJahPxpUv9K1dpXWtf0fdymm97oCjv9XB0p5rxfc0bbuxIurhJ6wPa5qtBp8Z/xcUFMqv681rUDHYMb277QnLk3HM6fE+97XyQgm6XMcBfl8+QvuureI3y071fUFEXv/FRZG2CaOHlL58DrOKx9iSsmYj+z8aM4qGH1LmGfTBs8gUhcQWH5E+deufVH+Rtx/1xaC/kyhGZhR0T9rLgyQVldEapyeXv7lrf15lb5ttV9Qf9xbX4f4lBPiEOdiiRU5Aiwx5TGyR4KMSZVa100+TPXWLcWWeXxX/QTsEInooeea8Oa03w06YmnYUk0ry8XExjjnfTf+hoa218jrSezLVmyQ8s/6ivq4yuRnKxCJVKFf9MZV37j00se2uEOLHpTQraL2h58ofEmbDdcrtYVp0S11tHEtsGb2h6AKlWI8gL9iuHg6aoFTZ6nAnDvhOrX0TGlTaoL2zSSksHlnX0XEYcvjkYfjBSS7MEuilTppoOuUjoMrDe30iPTbR4rHnn1EfzYM0xY1zqjJPNAKr+IvuLjQm7GYVe5ZZG6khLMR9tW9/24f/M5v08cCHyZ/7s7cMl2UXvPFu7NrfR5kCxfO7DOeX6XaMlPb5Snqt4Etek45a4H8MGpzTarnM+RX7Z+6KksdF2iIKVmZlAkYsJ6Vh/dBpWz2aZOElfCXpAAgcU7b1MNRyEu3AzQ5YmIzr4ypS4AQNGkdoQajYG4YUYlVgIniA3rzhw7Cx9FL944Xz0IPH60qeS3XHTd72tU3VGJdgLt8WwS3FSVSmT8K3uvWrwrM5ynyx9IdgFRvYLAmB/Hkmb79gQ/lb3w08P1JFigStEj4Q/ERfeaIE0AwcdFMUFdc4M75l35fIdvW91vF9oypG11v0UuJwLNBana76j6b0P122rC73gt/C8UtZUCg96VPUnGYer+00cTo8RsCMq+NCEc1l3ctn7r1Ymq+sLGkcmo6e1d5ZrX3VsPtpuUNICKhYJt2BAo9BtDm5b/8sBUng4/iCcD4HefPrXIbF8NlUkiO7vS/zyhhGxWeeuG1vsg/tsc1pFOrx4jsPpYifl4tfa25Wv72yqtvssbY/kiRS4nvb2rXNvqfrt83bYssblJ4uLxUHkKVE7YffkTiOgkH0/UO+//a0/VfgyD2rNbrBG5hYxplNk4p6rCJiSVeHuRwowSv51smnSWM5CKOLcJ6y47r3NwfbkPGO9bawQ4askjD0L1d8wBZqNoERH7aEIpSF3ZunZgS+ua/jXnrR9cuWx134XLX3fnRcs7+y5avra/rT27xT4xDrUC7D40sRiKxqTjyV7NWL1NNxj17i3fvebkvvbsFptvvk9zOZLLPvDQaSB6riuNgwgzj/fnt7SMjxzI4DDGT3f/4kwHeDh/TmSM/TCbFClEy/QRT2yvae28+5X9m1fEyIKS5mZzOTSlSgO0/s0r4uVr+v6Rg/AdrvCYVxeJd5MxsYWKfGBwQ9uvMhk1SYfMnGQyagZvOvsBEG2yqQZShSdm9qVxD9D7Wzr7Xl3Zzdvbt8zhWJWQVW7PbrH5PPkLrryzMSXRl9gEyyQuCIiImCG+FDHX/stB9dI9DKlU7dkttv+m837ivX+rSdWz4sCrgIbL3E8i/Kt6X2lRpDPaj8STQkRnA3x7S+fAx9vWDF7QtrqvqSIKvuwVQ3Vtq/vOalk7sE4M38XWdokrqvpYVJyqj5NLYhXvIrY1ICC7dVPrb5M1lJP2bI9Bnvzow/Vvt0HdM/wswjCVgIhtisTr+uEN54wP3tz2BV8a/7JN7UuhS42PxsUwf6hlzUBzJRLe5waeW+XA3Es2hO6L+UNEPpoU5mClSdXebJS2WKY7YYMfkwl/DPA3Jh85pmlP4fXHz6EmJZNgW7OI2NRAdkeoKuJtTZN1xbH/+P57T7qpohCTWZr0j/HAK0xYk1KVeH5UEZ0B9rFNkffuQbLBT3YLbxze1JpsVvnUHb/4nIvGf2TDhrLauZSji+DTreu3XZ20lSafdKntNpmMmvb2Lba9fYtNlPsTKcCk8VyeW9dtvYaMvVVcLFBlBdSEdYGPJu5jPfbDSUeG3XOX74Ygm+UCpz/kShN/YJuyCYlbWHwJxth/X75+6D0V3LfSvbTSNWDPMSSCw6vc8rX9bc7Xft8E6ecm7ViYFepsusmo+g/133T2TzKZ7r+A6HSmpOHQzcs3SjTxRZtusLNK3M2b69ptBm5ecadItMGmm+yUFObeZFSWuCgqLm3DmiuV/F1qzNbWh/v6W9f09ZsG2epZttmg5iZm0+pKY77SsK/8J4GIEuZAQ+iiiR80LBn5WLmXlSDTbXpzq1zb6qELmVPvcdGYnw3KSPR1m4yPC58Z2rT8ixUReoF5g/jSDjYBzehHhaTBIjHXMeOW9qzazD77ciXsbib+rLrSnnnz7JxXV/CuOOrVlcrNmV3SFVbVPWGHUpWSSdHJJsNBqF6UiElFJEjXGx9N3FsqFtcl2GZCdag4PVWssGEtSzTBquIJZkEYKinEBta4khv8z1fS6GHJP51l18gBhHyHb3vDttep+jvZhE3qYwE8qxc1YeqDy9cOvkCIPyqj+t38f7RMzHajttV9TRLY55PgKjbBBQktDaxEntkYFZ0Qx68YvOWEyWSX3wMPJdJsVil3Ez163trB11ni25SNQnzCJnYlNanG3NjSRZe3nj10o8fEt7bl/mr7dGHok1+9Jb0ovajNGHoVoK8iQjrhXrJR+NimFgWuOP7txmNG31smbf/FONPd+GePIJtleYzWIS6dzzY8SVwk8+BpzipQns0qf+3BB66Oo4cvsqnGFS4aiwkUTI9UAVFXHPNJl09zMpvUyZXDdgjBFUc9AbSPFirOBLXWu+j3loJX9OZWuV5VQk6RbYZ+LdtXK9vlU0wUqDih6efNqsI2ZB8Xfl8wPtH5zcFnMsr5TXR/69r+N5ug9rNORv308yQCmbKYzMWj2weu6c13dCXB2t4QR0UJrz9Hd7Ws6ftCkG56WVzYGRNxsA9A0UwnGGBPwfsnBkMtV0R4OjrRyyQp46ZQkQKx/Yc7rj17bLjSZ7tS6qdKDu6KaGzne8iEj4W1i03STHWP3VnnxlCVEvyUTKJ/ejjjpzOpNd2m/xPLfgbn/p7YRmQCrrTidtGYJ2P/2rD5sqn3P2lZc88Xl68b+mBLZ9/bW9bc/dbWtYPva+3s+7Iw3csUfJ6YLyhHGVCFYxMa4iDSuPT3W29pHar0b58JQyXj2Lqx9dsSx+tMUGtAjATfIkroL+Z8EwSfMZq6t3XNPd9b3tl3a0vn4MeXrx26sWXNXV85orZp0LDezja1Wn2clrggRMSqEgepRYFEhXtKcfH/9eZW+nz+PgWgf2kONen6uZSGbly+Q0ReT2S1XOCiB4LN5tCF/s0nTHpr/lbEDdtUY6Cqbkapa6LwboGk1bjEBZG4IOoiSao9yMzsaa+qKs6kGqyq/NaXosv6Np77B2SVQaTt7T0mlyPR7fwhE9Yu9XFh9uiUSIkDEmDdz2668NHM8FKqZFTt2S12cGPbf7jS+Jf2nfonfbmIg3e1rB24pCIaPuvhlCpFJv1PLi78nw3rA4XEC6S90BPnUDNTNzuWyCSFDSBvU/Ws4q78fu4p2xL8bFr1C5F+750nPvrNdy75F+/jNu9Km9mkXJBuMAqIlvlX+/mlxkUOXvnPAT+dia+1b7H9m5Z/w7vS34LsLptqMKriSUE+LniJJoSYT7Vh3d+xTV9tw/oP2FTjtSaoeacJal9MRCf6aFy8K/qEuaZqU40WoAe8K10++MkLvlLp376/ksnBzW03+7jwWrJhbILaZBwASVwQF417YjraBDXP5LDuChvWXMlB+g02rH8hE5+lEqsrjjkoyt0liYKaxYFzpW9NTjzy/OFPXfIYsl2EPUn++MsrTW1v32KHNi3/jrjSh/flSObroLNZ5Z/ceN4fKY6eLS7qsTWLLcA0u2NNDqxAVL7As/ITVR2RIVuz2Kr3veTi9m23XnBvZUPOZLpNb+8qt2z90OVkwjckPa1mS/XF21SjEVf45NaNrV+fvgZ70SNQJaN1V/q49BCbcJbUH6QiBFXLilua191b39yc0Rmpfy4n6AINbzjnIah/oYj+wqYWB+XOzC4Jx1WfNOIolbJTMvZIEINUXVizyPrSxK097zv9U3MrzCtlutV86x3H/fbrbz1iDYtcLN592QQ1bFP1rCpe9yq11L35pzYk8e6hkpnY9iTDT0UTiTyvgFeoTwK7haoUJZJnQ5vO/4aPCk8XL9+xqSbDQQ2TKitIxEexi8ZiVxrZ+4rGYpE4BkgIMCasNyasY5H4i3FUuHBo0/nfSVLs/R+ClE9TzeDNbbc6jZ8looM2vciwTXH5Map471w8EbvSaOyKIy4Zw3jsXeRUk5YmxMw23WiJg3EXFa45Y8fPL/vZZ5/zaHKqP7czpaRFSTKnpF6hHnxoXoTKM0qel3rsvwrH6x7PdvdV/jsdWBVPb+8qn8moaTy27d0uGr/DhHVWVaO9v2P3RXP8/lyOBFnl/s0rHqS77nyuRJNZMuGYTTdZIksK9WWH7RNmgZYj4vI/Jw7Mq6pXFSETkE03WbDd6aPiNeRKz+nfvOL3qNTWZ7Ocz3f489cPH2lEb1IfO0BUobL3uCVmm2IfT/6ahf55OnY/FbF35Ll/c/ODCn0j2RRXnvmeF4hU3GTEQfrsUIrvz+VIstlZwrDyXAxubPupE/8McZOfAYdq042WgxomMmU5yOljrawLcsDYE6c2lZSdxsepd46DVMrF49vCqO6N2awmKv5zpCf5jqQ/VaZbzVeuPrrvq29e9Lfq4+eryo+CdKOxNs2qUn7oNI1/GipUB/73isW7suWU48nhT7nehg3G2NrQBvXWho1mVjLzPEngmUy32XrLhfcNbDj3uV7jV4r4O8mEZNON1ob1AZtUwGwDIhMwmYA5CIxNBzZsCGy60RKZErz7mo+jywZuWpb5yS0X/XGhIhMVp7ptw4rbx379x4slLq0XlfsoqOGk5W6tZRMGTDYgNpbZBmzCwARpa1MN1qYaDcjuUB9tIO/OH9x43vvy+Q4PnZ/avkJrkjmtSVlbHwRho0HSQeygzE88Qgw0Td07bDQgatzX5wOOmUBNNmgwNqi3yZ+VK/k7AU2+ztCBlqb25sip0j+q+NEgvSi0Qb3Z+3sajA0bDBTBfnuJZbPc378mHtjY8l4WnO99tAHM223YYGy60bBNGzIBEZnyYRMTkaFkGdUYm240JmxgEP9R48J1LkLb4Mbz3pcwTbKMfEe5/1cXTn71lrTzxc+FtUeeRGSsDRuCafNjbNAYsEmRiu/s37xiJLMnFDhLZjS0sTUvceE/U3XHBNbWmhn3CxtDiCCsPfLKls6Bv6/AVPtyqttubtk+sKH11fByocTF61W0T1XHiUNwWMsznmfYYIiwSOL9P086FK6jEoFe8s/DN9cuPnlNaezBcQdc/OMPnHHvQvmE2TL9oUzMp7/5+Ng/KOSdYbr+bIkKEF/ybCxRAjDFNQ0NgS+Vsp9/ffq9U+1knwTWtrpvFSg41mvsDAyIyRCXeu7ZcOFDB1xSmVXeU3y5dX3/xYB9HrnoQmV7ClSOgvo6EDklM07Aw4D+AsR3qtdvDW1aPlypq0ZXlx7w5rPHM23PbrGjO5a0E+Q56ksXEJunqPgjAUkDPAk2o4DsAPFPAOq1sN+5Z8M5D+1RQbP/Dp9lIYzz1g0utcLneYljA8DbwGpKfrD1+tb7D6pMNdNtzlt85qXM0qCi3rI1Xvyuwc1tt8328YuuuqOmNJF6PoCApot9l+NwECYaj1v+zQNej+Xf3PL6u883JnWmlzjm6R07iZhFv9u/ecUj8/j9lMkoV7KR5nV3HZui1EpSbVeV5VA+DhofoaQhJcJGJSL7mKrcTxwMgOn73votW29o3bX72UF2f2fy/W2r+5oE9EKGlnS2yqSk5aR1cfTo1lsv+vZ+x63JXdpW/7pRzOSl7J0o+dnvawPrffTI0KbzvzPnfVUJXdhjE1dasfaeEx1qngKNm4yiTiE89TyZSImK0WPhN4fz50SPu0NFIoArz3jLb0+19bVXlyYe+e87PtL87YOpWEqEZJMHdnn2/tr0kqNfKxr9c5Cue4q4IsSV1IY1BIKIQUv+NamfHM4VUgvtbjk9srz0yl+kdpRGG4qR1KRDdq7GFJ76Vy1j+Y69BSoyw0vp0Cg5KSVN9PaGC9pW99XGbOt9cSSVDusK9TZd7N1wzviMUsSK0HDV9utUD+k9s8qZYdD053bBlXc2liJpUO/qPNd6j4nJI5wZv+PWp4/NqHJbucCOu3NV7v0ptRr2MRc4BArGj8Ngs3woJr3cHdMDwN/cOHKkNak3EMmrVf3JNlWzS1x8dfeamluebM40k+k225uPpopozPbtPdTbu9If0gU01RhxpewrC6iMY67PHOwaymS6GchgLidZKS7Id0MOPDJOpP6m5rS5h3pzh2ZOM5lus3370bRkyUrdvr2HliyZW0Iwk1EzlybskiUr9ZC8qOVnvGQ4GddsnQAO6PerUqYDPEMVah8b5269jv1/11xzM9/5nW0c7e09pvL/z3rf5p4DXecEVaALlCkL5U//jkP2PBf8kLrVZOfZw3pB0VC3TmEiz7lW6zKb9Ny//ej4cXv2svoLD2cSYnM2y8l8KP1pKo6UoDPGUbXDYf1Unlv12f3lpEB7OtZKZFGdmKpVrWpVOwjHms0qVyPTqlWtalWrWtWqVrWqVa1qVata1apWtapVrWpVq1rVqla1qlWtalWrWtWqVrWqVa1qVata1apWtapVrWpVq1rVqla1qlWtagCA/w+nJ72otj6LpQAAAABJRU5ErkJggg==" alt="TechNext" width="150" height="30"></button>
+  <nav aria-label="Main">
+    <button type="button" data-go="shop">Packages</button>
+    <button type="button" data-jump="how">How it works</button>
+    <button type="button" data-jump="faq">FAQ</button>
+    <a class="btn ghost" href="https://technext.odoo.com/book/c82cf8a9" target="_blank" rel="noopener">Talk to BIR Expert Adviser</a>
+  </nav>
+</div></header>
+
+<main id="view"></main>
+
+<footer><div class="in">
+  <div>TechNext is an Odoo Ready Partner in Singapore. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf.</div>
+  <div>*5 Days is for standard technical deployments with clean, reconciled data ledgers. Your go-live date is written into your quotation. Odoo subscription is billed separately by Odoo. Prices in Philippine pesos; anything outside a package's scope is quoted in writing before work starts.</div>
+  <div>TECHNEXT PTE. LTD. (UEN 202699888G) · 261 Waterloo Street, #03-36, Waterloo Centre, Singapore 180261 · Taguig City hub, Philippines</div>
+</div></footer>
+
+<dialog id="ord" aria-labelledby="ordT">
+  <div class="dh"><h3 id="ordT">Your order</h3><button type="button" id="ordX" aria-label="Close">×</button></div>
+  <div class="db" id="ordB"></div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const peso=n=>'₱'+n.toLocaleString('en-PH');
+const BOOK='https://technext.odoo.com/book/c82cf8a9';
+const ic={
+ clock:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.6"/></svg>',
+ life:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8.5a5.5 5.5 0 1 1 2 4.2"/><path d="M2.5 13V9h4"/></svg>',
+ plane:'<svg viewBox="0 0 16 16"><path d="M1 7.4 15 1l-4.6 14-2.7-5.6z" fill="#3167CA"/><path d="M7.7 9.4 15 1" stroke="#fff" stroke-width="1"/></svg>',
+ arr:'<svg viewBox="0 0 16 16" fill="none" stroke="#6FA0F5" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
+};
+/* drawn previews */
+function thumb(k){
+  const w=(t,body,foot,tag='Sample data')=>'<div class="th"><div class="win"><div class="wt"><i></i><i></i><i></i>'+t+'<em>'+tag+'</em></div><div class="wb">'+body+(foot?'<div class="big"><b>'+foot[0]+'</b><small>'+foot[1]+'</small></div>':'')+'</div></div></div>';
+  const rows=(a,head)=>a.map((r,i)=>'<div class="lr"'+(head&&!i?' style="color:var(--mut);font-weight:600"':'')+'><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
+  if(k==='test')return w('BIR 2307 · November',rows([['Payee','Tax withheld'],['Sample Trading Corp.','₱4,820.00'],['Sample Logistics Inc.','₱1,350.00'],['SLSP · SAWT · QAP','<span class="pl">Ready to review</span>']],1),['3 working days','from your data received']);
+  if(k==='cas')return w('BIR CAS set-up · sprint','<div class="steps5">'+[['1','Set up'],['2','BIR settings'],['3','Load data'],['4','Test'],['5','Hand-over']].map((s,i)=>'<div class="'+(i<3?'on':'')+'"><b>'+s[0]+'</b>'+s[1]+'</div>').join('')+'</div>'+rows([['2307 · SLSP · SAWT · QAP · 2550Q','<span class="pl">Set up</span>'],['Books of Accounts export','<span class="pl">Set up</span>']])+'<div class="bar"><i></i></div>',['5 Days*','standard set-up']);
+  if(k==='care'){let c='';['M','T','W','T','F','S','S'].forEach(d=>c+='<span class="h">'+d+'</span>');for(let i=1;i<=14;i++)c+='<span class="'+([5,10].includes(i)?'d':'')+'">'+i+'</span>';
+   return w('Monthly BIR report runs','<div class="cal">'+c+'</div>',['Monthly','no minimum term']);}
+  if(k==='eis')return w('E-invoicing options','<div class="flow"><div class="nd"><b>Your Odoo</b>invoice data</div>'+ic.arr+'<div class="nd q"><b>Accredited provider</b>you choose</div>'+ic.arr+'<div class="nd"><b>BIR EIS</b>by 31 Dec 2026</div></div>',['Written summary','options and data gaps'],'Assessment');
+  if(k==='auto')return w('Bank reconciliation',rows([['BDO · Sample Foods','₱18,400.00 <span class="pl">Matched</span>'],['BPI · Sample Supplies','−₱6,250.00 <span class="pl">Matched</span>'],['Scanned bill · Sample Power','₱3,120.40 <span class="pl">Draft</span>']]),['Fewer keystrokes','matching rules + bill scanning']);
+  return '';
+}
+/* products */
+const P={
+ 'test-drive':{k:'test',cat:'Start here',title:'BIR Report Test Drive: see your 2307, SLSP and SAWT from your own data',short:'BIR Report Test Drive',
+  about:['Send one month of sales and purchases in our Excel template. We load it into a sample Odoo database set up for BIR requirements and send you back the reports, plus a short list of what your data still needs before a CAS set-up.','It is the quickest way for an owner or accountant to see how the reports come out of Odoo, before committing to a set-up. The full price is credited if you book a set-up within 30 days.'],
+  steps:[['Order','Pay online and get our Excel template by email'],['Send data','Fill in one month of invoices and bills, then upload it'],['3 working days','We load it and prepare your sample reports'],['Walkthrough','30-minute call with a BIR Compliance Expert to go through them']],
+  tiers:[{t:'Test Drive',name:'One month, one company',price:4990,del:'3 working days',sup:'30-min walkthrough',
+   inc:['2307 certificates for the month','SLSP (sales and purchases), SAWT and QAP files','Sample Books of Accounts export','One-page gap list for your CAS set-up','30-min walkthrough with a BIR Compliance Expert','Full price credited to a set-up within 30 days'],
+   lim:'Up to 150 invoices and 150 bills, one TIN. Sample outputs for you and your accountant to review. Sample database deleted after 14 days.'}],
+  extras:[['Extra month of data','Same scope, one more month',2490],['Express delivery','2 working days instead of 3',1500]],
+  faq:[['Do you file anything with the BIR?','No. These are sample reports for you and your accountant to review. You file your own returns.'],['What happens to my data?','It is used only to prepare your reports, and the sample database is deleted 14 days after delivery.'],['What if I have more than 150 invoices?','Add the extra month option for a second batch, or ask us for a quote.']]},
+ 'cas-setup':{k:'cas',cat:'Set-up',title:'BIR CAS Set-Up on Odoo, plugged into the software you already use',short:'BIR CAS Set-Up',
+  about:['We set Odoo up for your BIR Computerized Accounting System (CAS) registration: VAT or non-VAT, EOPT invoice fields, ATC codes, and the 2307, SLSP, SAWT, QAP and 2550Q coming from the invoices and bills you post. Your Books of Accounts export from the same entries for your yearly ORUS registration.','Your current POS or accounting software can stay. A BIR Compliance Expert plans and runs your set-up, and stays on after go-live.'],
+  steps:[['Before Day 1','Coffee call and map your processes'],['Day 1','Set up in Odoo'],['Day 2','BIR settings'],['Day 3','Load your data'],['Day 4','Test'],['Day 5','Hand-over']],
+  tiers:[
+   {t:'Basic',name:'Books',price:65000,del:'5 Days*',sup:'30 days support',inc:['1 company, 1 branch','Up to 3 users','Invoicing and Accounting','VAT or non-VAT, EOPT invoice fields, ATC codes','2307, SLSP, SAWT, QAP and 2550Q set up','Books of Accounts export','Data import up to 1,000 records','2 training sessions']},
+   {t:'Standard',name:'Operations',price:125000,del:'10 working days*',sup:'60 days support',inc:['Everything in Basic','Up to 10 users','Sales, Purchase and Inventory','Daily sales file import from your current POS','CAS system description drafted with you for your RDO application','Data import up to 5,000 records','4 training sessions','First month-end close done together']},
+   {t:'Premium',name:'Multi-branch',price:220000,del:'20 working days*',sup:'90 days support',inc:['Everything in Standard','Up to 3 branches or companies','Up to 25 users','Branch invoice series by TIN branch code','Inter-company entries and head-office reports','Point of Sale or eCommerce on Odoo','Data import up to 15,000 records','8 training sessions']}],
+  cmp:[['Companies or branches','1','1','Up to 3'],['Users','Up to 3','Up to 10','Up to 25'],['BIR reports and Books of Accounts',1,1,1],['Sales, Purchase, Inventory',0,1,1],['POS sales file import',0,1,1],['CAS system description for your RDO',0,1,1],['Branch series and head-office reports',0,0,1],['Point of Sale or eCommerce',0,0,1],['Data import (records)','1,000','5,000','15,000'],['Training sessions','2','4','8'],['Support after go-live','30 days','60 days','90 days'],['Delivery','5 Days*','10 working days*','20 working days*']],
+  extras:[['Extra branch or company','Invoice series, reports and users for one more',35000],['Bank and bill automation','2 bank accounts, matching rules, bill scanning',25000],['Priority start','Kick-off within 2 working days, subject to capacity',10000],['E-invoicing options assessment','Coverage, providers and data gaps reviewed',9990],['Extra data import','One more batch of up to 2,000 records',8000],['Custom form or report layout','One invoice, receipt or report layout',7500],['Extra training','One 2-hour online session, up to 8 people',5000],['Extra 30 days support','After-go-live support extended',12000]],
+  faq:[['Do you register our CAS with the BIR?','No. You register your CAS at your RDO and file your own returns. We set Odoo up and prepare the outputs and documents with you.'],['Is Odoo included?','No. Your Odoo subscription is billed separately by Odoo.'],['What does 5 Days* mean?','5 Days is for standard technical deployments with clean, reconciled data ledgers. Your go-live date is written into your quotation.'],['Can we keep our current POS?','Yes. Standard and Premium include a daily sales file import from the POS you use today.']]},
+ 'care':{k:'care',cat:'Monthly',title:'BIR Compliance Care: your set-up and monthly BIR report runs in one monthly plan',short:'BIR Compliance Care',
+  about:['No big upfront project. Your set-up is done inside the plan, then each month we prepare your BIR report runs with you, help at month-end and keep your system up to date when BIR rules change.','Billed monthly in advance. No minimum term: stop anytime.'],
+  steps:[['Month 1','Set-up done with you'],['Every month','2307, SLSP, SAWT, QAP and 2550Q runs prepared with you'],['Any time','Support hours from your BIR Compliance Expert'],['When rules change','Your set-up updated']],
+  tiers:[
+   {t:'Essentials',name:'For small businesses',price:18000,mo:1,del:'Set-up in month 1',sup:'4 support hours a month',inc:['Up to 2 users','Basic set-up scope','Monthly BIR report runs prepared with you','Updates when BIR rules change','No minimum term']},
+   {t:'Growth',name:'For trading and retail',price:28000,mo:1,del:'Set-up in months 1–2',sup:'8 support hours a month',inc:['Everything in Essentials','Up to 5 users','Standard set-up scope','Month-end close check every month']},
+   {t:'Multi-branch',name:'For groups',price:45000,mo:1,del:'Set-up in months 1–3',sup:'16 support hours a month',inc:['Everything in Growth','Up to 10 users','Premium set-up scope, up to 3 branches','Quarterly review call']}],
+  cmp:[['Users','2','5','10'],['Set-up scope','Basic','Standard','Premium'],['Monthly BIR report runs',1,1,1],['Month-end close check',0,1,1],['Quarterly review call',0,0,1],['Support hours a month','4','8','16'],['Minimum term','None','None','None']],
+  extras:[['E-invoicing options assessment','Coverage, providers and data gaps reviewed',9990],['Custom form or report layout','One invoice, receipt or report layout',7500],['Extra training','One 2-hour online session, up to 8 people',5000]],
+  faq:[['Is there a lock-in?','No minimum term. The plan is billed monthly in advance and you can stop anytime.'],['Is the Odoo subscription included?','Your quotation confirms how the Odoo subscription is billed for your plan.'],['Do you file our returns?','No. We prepare the report runs with you; you or your accountant file them.']]},
+ 'eis-review':{k:'eis',cat:'Add-on',title:'E-Invoicing (EIS) options assessment: are you covered, and what do you need?',short:'E-invoicing options assessment',
+  about:['E-invoicing through the BIR\'s EIS is due by 31 December 2026 for covered taxpayers; your accountant confirms whether your business is covered. We review your invoice data and the options with you, then send a written summary.','Odoo has no built-in connection to the BIR\'s EIS, and TechNext has not built one. The connection runs through a BIR-accredited e-invoicing service provider you choose. Any connection work is quoted separately.'],
+  steps:[['Order','Pay online and book your call'],['45-min call','Your invoicing, systems and volumes'],['5 working days','Written summary: options, data gaps, next steps']],
+  tiers:[{t:'Assessment',name:'One company',price:9990,del:'5 working days',sup:'45-min call',inc:['Review of your invoice fields and data','Options with accredited providers, side by side','List of data gaps to close','Written summary with next steps','45-min call with a BIR Compliance Expert'],lim:'Connection work, if needed, is quoted separately.'}],
+  extras:[['Extra company or branch','Same review for one more entity',4990]],
+  faq:[['Do you connect us to the EIS?','No. The connection runs through a BIR-accredited provider you choose. We assess the options with you and quote any connection separately.'],['Are we covered?','Your accountant confirms whether your business is covered. We help you prepare either way.']]},
+ 'automation':{k:'auto',cat:'Add-on',title:'Bank and bill automation: bank matching rules and bill scanning in Odoo',short:'Bank and bill automation',
+  about:['Fewer keystrokes at month-end. We set up bank statement import for up to 2 bank accounts, matching rules for your regular payments and receipts, and bill scanning that turns supplier bills into draft bills for review.','Odoo bill-scanning credits are billed by Odoo.'],
+  steps:[['Order','Pay online and book your kick-off'],['Set up','Bank import, matching rules, bill scanning'],['Hand-over','Training and 30 days support']],
+  tiers:[{t:'Automation',name:'Up to 2 bank accounts',price:25000,del:'7 working days',sup:'30 days support',inc:['Bank statement import for up to 2 accounts','Matching rules for regular transactions','Bill scanning into draft bills','1 training session','30 days support'],lim:'Needs Odoo Accounting already in use. Bill-scanning credits billed by Odoo.'}],
+  extras:[['Extra bank account','Import and rules for one more account',6000]],
+  faq:[['Do we need Odoo already?','Yes, Odoo Accounting must be in use, or add this to a BIR CAS Set-Up.'],['Who reviews scanned bills?','Your team. Scanned bills arrive as drafts for you to check and post.']]}
+};
+const order=['test-drive','cas-setup','care','eis-review','automation'];
+const fromTxt=p=>p.tiers.length>1?'From':'Price';
+const unit=t=>t.mo?'/month':'';
+function card(id,feat){const p=P[id],t=p.tiers[0];
+  return '<button type="button" class="gig'+(feat?' feat':'')+'" data-go="'+id+'">'+thumb(p.k)+'<div class="gb"><div class="seller"><span class="mk">'+ic.plane+'</span><span><b>TechNext</b> · BIR Compliance Experts</span></div>'+(feat?'<span class="badge g">Start here · click and buy</span>':'<span class="badge">'+esc(p.cat)+'</span>')+'<h3>'+esc(p.title)+'</h3><div class="ft"><span class="dl">'+ic.clock+esc(t.del)+'</span><span class="from">'+fromTxt(p)+'<b>'+peso(t.price)+'<small style="font:500 13px Inter">'+unit(t)+'</small></b></span></div></div></button>';}
+
+function shop(){
+  return '<section class="band grid-bg"><div class="in hero"><div>'+
+  '<h1>BIR packages you can <span class="hl">pick, price and start</span> today.</h1>'+
+  '<p class="lead">Clear scope, a clear price and a delivery time on every package. Start small with a Test Drive on your own data, or go straight to your BIR CAS set-up.</p>'+
+  '<div class="chips"><span class="chip"><i></i>Odoo Ready Partner in Singapore</span><span class="chip"><i></i>Scope in writing</span><span class="chip"><i></i>Keep your current software</span></div>'+
+  '<div class="row"><button class="btn" type="button" data-go="test-drive">Start with the Test Drive <span class="ar">→</span></button><button class="btn ghost" type="button" data-jump="all">See all packages</button></div></div>'+
+  card('test-drive',1)+'</div></section>'+
+  '<section class="band" id="all"><div class="in"><div class="sec-h"><div><h2>All <span class="hl">packages</span></h2><p>Set-up, monthly plan and add-ons. Pick one, choose your extras, see your total.</p></div></div>'+
+  '<div class="cards">'+order.slice(1).map(id=>card(id)).join('')+'</div></div></section>'+
+  '<section class="band alt" id="how"><div class="in"><h2>How buying <span class="hl">works</span></h2><div class="how">'+
+  [['Pick a package','Choose the tier and extras that fit. Your total shows before you pay.'],['Order and send your data','Pay online, then get our template and booking link by email.'],['We set up with you','A BIR Compliance Expert runs your package and stays on after go-live.']].map((s,i)=>'<div class="card"><div class="num">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('')+
+  '</div></div></section>'+
+  '<section class="band" id="faq"><div class="in"><h2>Questions, <span class="hl">answered</span></h2><div class="faq">'+
+  [['Do you file or register with the BIR for us?','No. You register your CAS at your RDO, apply for your permit and file your returns. We set Odoo up and prepare the outputs with you.'],['Is Odoo included in the price?','No. For set-up packages, your Odoo subscription is billed separately by Odoo. Your quotation confirms how it is billed on a monthly plan.'],['What if I need something outside a package?','We quote it in writing before any work starts.'],['Can I keep my current POS or accounting software?','Yes. Odoo plugs in beside it, and Standard and Premium include a daily sales file import.'],['Not sure which package fits?','Book a free call with a BIR Expert Adviser and we will point you to the right one.']].map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('')+
+  '</div></div></section>'+
+  '<section class="band" style="padding-top:0"><div class="in cta"><div><h2>Not sure where to start?</h2><p>Talk to a BIR Expert Adviser. A free call, about 30 minutes.</p></div><a class="btn" href="'+BOOK+'" target="_blank" rel="noopener">Talk to BIR Expert Adviser <span class="ar">→</span></a></div></section>';
+}
+
+let st={id:null,tier:0,x:new Set()};
+function product(id){const p=P[id];
+  const multi=p.tiers.length>1;
+  const cmp=p.cmp?'<div class="blk"><h2>Compare packages</h2><div class="tw scroll"><table><thead><tr><th></th>'+p.tiers.map(t=>'<th>'+esc(t.t)+'<br><span style="font:800 18px var(--fd);white-space:nowrap">'+peso(t.price)+'</span><span class="fine">'+unit(t)+'</span></th>').join('')+'</tr></thead><tbody>'+
+    p.cmp.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(v=>'<td class="c">'+(v===1?'<span class="yes" aria-label="Included"></span>':v===0?'<span class="dash" aria-label="Not included">–</span>':esc(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>':'';
+  return '<section class="band" style="padding-top:22px"><div class="in">'+
+  '<div class="crumb"><button type="button" data-go="shop">Packages</button><span>›</span><span>'+esc(p.cat)+'</span></div>'+
+  '<div class="pg"><div>'+
+   '<h1>'+esc(p.title)+'</h1><div class="seller"><span class="mk">'+ic.plane+'</span><span><b>TechNext</b> · BIR Compliance Experts, Taguig City · Odoo Ready Partner in Singapore</span></div>'+
+   '<div class="gal">'+thumb(p.k)+'</div>'+
+   '<div class="blk"><h2>About this package</h2>'+p.about.map(a=>'<p>'+esc(a)+'</p>').join('')+'</div>'+
+   '<div class="blk"><h2>How it works</h2><div class="stp">'+p.steps.map(s=>'<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>').join('')+'</div></div>'+
+   cmp+
+   '<div class="blk" style="border:0"><h2>Questions</h2>'+p.faq.map(f=>'<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>').join('')+'</div>'+
+  '</div><aside class="panel" id="panel" aria-label="Choose a package"></aside></div></div></section>';
+}
+function panel(){const p=P[st.id],t=p.tiers[st.tier],box=$('#panel');if(!box)return;
+  const xs=p.extras||[];let xsum=0;xs.forEach((x,i)=>{if(st.x.has(i))xsum+=x[2]});
+  const tabs=p.tiers.length>1?'<div class="tabs" role="tablist" style="grid-template-columns:repeat('+p.tiers.length+',minmax(0,1fr))">'+p.tiers.map((x,i)=>'<button type="button" role="tab" id="tb'+i+'" aria-selected="'+(i===st.tier)+'" data-t="'+i+'">'+esc(x.t)+'</button>').join('')+'</div>':'';
+  const tot=t.mo?'<div class="tot"><span>Total<small>'+peso(t.price)+' a month'+(xsum?' + '+peso(xsum)+' one-time extras':'')+'</small></span><b>'+peso(t.price+xsum)+'</b></div>':'<div class="tot"><span>Total<small>Odoo subscription billed separately by Odoo</small></span><b>'+peso(t.price+xsum)+'</b></div>';
+  box.innerHTML=tabs+'<div class="pp" role="tabpanel"><div class="ph"><h3>'+esc(t.name)+'</h3><span class="price">'+peso(t.price)+'<small>'+unit(t)+'</small></span></div>'+
+   '<div class="meta"><span>'+ic.clock+esc(t.del)+'</span><span>'+ic.life+esc(t.sup)+'</span></div>'+
+   '<ul class="ck">'+t.inc.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(t.lim?'<p class="fine">'+esc(t.lim)+'</p>':'')+
+   (xs.length?'<div class="xt"><h4>Add extras</h4>'+xs.map((x,i)=>'<label class="xi"><input type="checkbox" id="x-'+st.id+'-'+i+'" data-x="'+i+'"'+(st.x.has(i)?' checked':'')+'><span><b>'+esc(x[0])+'</b>'+esc(x[1])+'</span><em>+'+peso(x[2])+'</em></label>').join('')+'</div>':'')+
+   tot+'<button class="btn wide" type="button" id="cont">Continue ('+peso(t.price+xsum)+') <span class="ar">→</span></button>'+
+   '<a class="btn ghost wide" href="'+BOOK+'" target="_blank" rel="noopener">Ask a BIR Expert first</a></div>';
+  box.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{st.tier=+b.dataset.t;panel();$('#tb'+st.tier).focus()}));
+  const tl=box.querySelector('[role=tablist]');if(tl)tl.addEventListener('keydown',e=>{const n=p.tiers.length;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){st.tier=(st.tier+(e.key==='ArrowRight'?1:n-1))%n;panel();$('#tb'+st.tier).focus()}});
+  box.querySelectorAll('[data-x]').forEach(c=>c.addEventListener('change',()=>{const i=+c.dataset.x;c.checked?st.x.add(i):st.x.delete(i);panel();$('#x-'+st.id+'-'+i).focus()}));
+  $('#cont').addEventListener('click',openOrder);
+}
+function openOrder(){const p=P[st.id],t=p.tiers[st.tier];let sum=t.price,rows='<div class="sr"><span>'+esc(p.short)+(p.tiers.length>1?' · '+esc(t.t):'')+'</span><span>'+peso(t.price)+unit(t)+'</span></div>';
+  (p.extras||[]).forEach((x,i)=>{if(st.x.has(i)){sum+=x[2];rows+='<div class="sr"><span>'+esc(x[0])+'</span><span>'+peso(x[2])+'</span></div>'}});
+  $('#ordB').innerHTML=rows+'<div class="sr" style="border:0;font-weight:700"><span>Total</span><span style="font:800 20px var(--fd)">'+peso(sum)+'</span></div>'+
+   '<div class="next"><b style="color:var(--ink)">What happens next</b><ol><li>Pay online at checkout.</li><li>Get your template and booking link by email.</li><li>A BIR Compliance Expert starts your package.</li></ol></div>'+
+   '<button class="btn wide" type="button" aria-disabled="true" id="pay">Go to checkout</button><p class="fine" id="payMsg">Preview: checkout is not connected yet.</p>'+
+   '<a class="btn ghost wide" style="margin-top:8px" href="'+BOOK+'" target="_blank" rel="noopener">Talk to BIR Expert Adviser</a>';
+  $('#pay').addEventListener('click',()=>{$('#payMsg').style.color='var(--red)'});
+  const d=$('#ord');try{d.showModal()}catch(e){d.setAttribute('open','')}
+}
+$('#ordX').addEventListener('click',()=>{const d=$('#ord');try{d.close()}catch(e){d.removeAttribute('open')}});
+
+function route(){const h=location.hash.slice(1);const v=$('#view');
+  if(P[h]){if(st.id!==h)st={id:h,tier:P[h].tiers.length===3?1:0,x:new Set()};v.innerHTML=product(h);panel();document.title=P[h].short+' · TechNext';}
+  else{v.innerHTML=shop();document.title='TechNext BIR Packages';}
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const id=g.dataset.go;if(id==='shop'){if(location.hash&&location.hash!=='#shop')location.hash='shop';else route()}else location.hash=id;return}
+  const j=e.target.closest('[data-jump]');if(j){const go=()=>{const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};if(P[location.hash.slice(1)]){location.hash='shop';setTimeout(go,60)}else go()}});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
